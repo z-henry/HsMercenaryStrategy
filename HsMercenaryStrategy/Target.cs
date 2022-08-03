@@ -2,6 +2,14 @@
 
 namespace HsMercenaryStrategy
 {
+	public enum TAG_ROLE
+	{
+		INVALID,
+		CASTER,
+		FIGHTER,
+		TANK,
+		NEUTRAL
+	}
 	// Token: 0x02000006 RID: 6
 	public class Target
 	{
@@ -18,5 +26,6 @@ namespace HsMercenaryStrategy
 		public int Speed;
 
 		public int DefHealth;
+		public TAG_ROLE Role;
 	}
 }

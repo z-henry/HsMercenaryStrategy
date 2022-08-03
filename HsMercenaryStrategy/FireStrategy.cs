@@ -3,11 +3,11 @@ using System.Collections.Generic;
 
 namespace HsMercenaryStrategy
 {
-	// Token: 0x02000003 RID: 3
+	// Token: 0x02000005 RID: 5
 	public class FireStrategy : IStrategy
 	{
-		// Token: 0x06000005 RID: 5 RVA: 0x000028CC File Offset: 0x00000ACC
-		public List<BattleTarget> GetBattleTargets(List<Mercenary> mercenaries, List<Target> targets_opposite, List<Target> targets_friendly)
+		// Token: 0x0600000E RID: 14 RVA: 0x00003228 File Offset: 0x00001428
+		public List<BattleTarget> GetBattleTargets(List<Mercenary> mercenaries, List<Target> targets, List<Target> targets_friendly)
 		{
 			List<BattleTarget> list = new List<BattleTarget>();
 			Mercenary mercenary;
@@ -16,7 +16,7 @@ namespace HsMercenaryStrategy
 				mercenary = (StrategyUtils.FindMercenaryForName("赤精", mercenaries) ?? StrategyUtils.FindMercenaryForName("巴琳达", mercenaries));
 			}
 			Mercenary mercenary2 = mercenary;
-			Target target = StrategyUtils.FindMaxHealthTarget(targets_opposite);
+			Target target = StrategyUtils.FindMaxHealthTarget(targets);
 			bool flag = mercenary2 != null;
 			if (flag)
 			{
@@ -70,23 +70,164 @@ namespace HsMercenaryStrategy
 			if (flag4)
 			{
 				Skill skill6 = StrategyUtils.FindSkillForName("攻击", mercenary5);
-				Target target2 = StrategyUtils.FindSlowestTarget(targets_opposite);
+				Target target2 = StrategyUtils.FindSlowestTarget(targets);
 				list.Add(new BattleTarget
 				{
 					TargetId = ((target2 != null) ? target2.Id : -1),
 					SkillId = ((skill6 != null) ? skill6.Id : -1)
 				});
 			}
+			Mercenary mercenary6 = StrategyUtils.FindMercenaryForName("瓦尔登·晨拥", mercenaries);
+			bool flag5 = mercenary6 != null;
+			if (flag5)
+			{
+				List<BattleTarget> list5 = list;
+				BattleTarget battleTarget4 = new BattleTarget();
+				Skill skill7 = StrategyUtils.FindSkillForName("冰风暴", mercenary6);
+				battleTarget4.SkillId = ((skill7 != null) ? skill7.Id : -1);
+				list5.Add(battleTarget4);
+			}
+			Mercenary mercenary7 = StrategyUtils.FindMercenaryForName("冰雪之王洛克霍拉", mercenaries);
+			bool flag6 = mercenary7 != null;
+			if (flag6)
+			{
+				List<BattleTarget> list6 = list;
+				BattleTarget battleTarget5 = new BattleTarget();
+				Skill skill8 = StrategyUtils.FindSkillForName("冰雹", mercenary7);
+				battleTarget5.SkillId = ((skill8 != null) ? skill8.Id : -1);
+				list6.Add(battleTarget5);
+			}
+			Mercenary mercenary8 = StrategyUtils.FindMercenaryForName("吉安娜·普罗德摩尔", mercenaries);
+			bool flag7 = mercenary8 != null;
+			if (flag7)
+			{
+				List<BattleTarget> list7 = list;
+				BattleTarget battleTarget6 = new BattleTarget();
+				battleTarget6.TargetId = ((target != null) ? target.Id : -1);
+				Skill skill9 = StrategyUtils.FindSkillForName("浮冰术", mercenary8);
+				battleTarget6.SkillId = ((skill9 != null) ? skill9.Id : -1);
+				list7.Add(battleTarget6);
+			}
+			Mercenary mercenary9 = StrategyUtils.FindMercenaryForName("珑心", mercenaries);
+			bool flag8 = mercenary9 != null;
+			if (flag8)
+			{
+				Target target3 = StrategyUtils.FindMinHealthTarget(targets);
+				List<BattleTarget> list8 = list;
+				BattleTarget battleTarget7 = new BattleTarget();
+				battleTarget7.TargetId = ((target3 != null) ? target3.Id : -1);
+				Skill skill10 = StrategyUtils.FindSkillForName("星火祝福", mercenary9);
+				battleTarget7.SkillId = ((skill10 != null) ? skill10.Id : -1);
+				list8.Add(battleTarget7);
+			}
+			Mercenary mercenary10 = StrategyUtils.FindMercenaryForName("泰兰德·语风", mercenaries);
+			bool flag9 = mercenary10 != null;
+			if (flag9)
+			{
+				List<BattleTarget> list9 = list;
+				BattleTarget battleTarget8 = new BattleTarget();
+				Skill skill11 = StrategyUtils.FindSkillForName("奥术齐射", mercenary10);
+				battleTarget8.SkillId = ((skill11 != null) ? skill11.Id : -1);
+				list9.Add(battleTarget8);
+			}
+			Mercenary mercenary11 = StrategyUtils.FindMercenaryForName("重拳先生", mercenaries);
+			bool flag10 = mercenary11 != null;
+			if (flag10)
+			{
+				Target target4 = StrategyUtils.FindMinHealthTarget(targets);
+				List<BattleTarget> list10 = list;
+				BattleTarget battleTarget9 = new BattleTarget();
+				battleTarget9.TargetId = ((target4 != null) ? target4.Id : -1);
+				Skill skill12 = StrategyUtils.FindSkillForName("落水追击", mercenary11);
+				battleTarget9.SkillId = ((skill12 != null) ? skill12.Id : -1);
+				list10.Add(battleTarget9);
+			}
+			Mercenary mercenary12 = StrategyUtils.FindMercenaryForName("海盗帕奇斯", mercenaries);
+			bool flag11 = mercenary12 != null;
+			if (flag11)
+			{
+				Target target5 = StrategyUtils.FindMinHealthTarget(targets);
+				List<BattleTarget> list11 = list;
+				BattleTarget battleTarget10 = new BattleTarget();
+				battleTarget10.TargetId = ((target5 != null) ? target5.Id : -1);
+				Skill skill13 = StrategyUtils.FindSkillForName("眼魔船长", mercenary12);
+				battleTarget10.SkillId = ((skill13 != null) ? skill13.Id : -1);
+				list11.Add(battleTarget10);
+			}
+			Mercenary mercenary13 = StrategyUtils.FindMercenaryForName("玛法里奥·怒风", mercenaries);
+			bool flag12 = mercenary13 != null;
+			if (flag12)
+			{
+				Target target6 = StrategyUtils.FindMinHealthTarget(targets);
+				List<BattleTarget> list12 = list;
+				BattleTarget battleTarget11 = new BattleTarget();
+				battleTarget11.TargetId = ((target6 != null) ? target6.Id : -1);
+				Skill skill14 = StrategyUtils.FindSkillForName("塞纳里奥波动", mercenary13);
+				battleTarget11.SkillId = ((skill14 != null) ? skill14.Id : -1);
+				list12.Add(battleTarget11);
+			}
+			Mercenary mercenary14 = StrategyUtils.FindMercenaryForName("古夫·符文图腾", mercenaries);
+			bool flag13 = mercenary14 != null;
+			if (flag13)
+			{
+				Target target7 = StrategyUtils.FindMinHealthTarget(targets);
+				List<BattleTarget> list13 = list;
+				BattleTarget battleTarget12 = new BattleTarget();
+				battleTarget12.TargetId = ((target7 != null) ? target7.Id : -1);
+				Skill skill15 = StrategyUtils.FindSkillForName("活体荆棘", mercenary14);
+				battleTarget12.SkillId = ((skill15 != null) ? skill15.Id : -1);
+				list13.Add(battleTarget12);
+			}
+			Mercenary mercenary15 = StrategyUtils.FindMercenaryForName("布鲁坎", mercenaries);
+			bool flag14 = mercenary15 != null;
+			if (flag14)
+			{
+				List<BattleTarget> list14 = list;
+				BattleTarget battleTarget13 = new BattleTarget();
+				battleTarget13.TargetId = ((target != null) ? target.Id : -1);
+				Skill skill16 = StrategyUtils.FindSkillForName("闪电链", mercenary15);
+				battleTarget13.SkillId = ((skill16 != null) ? skill16.Id : -1);
+				list14.Add(battleTarget13);
+			}
+			Mercenary mercenary16 = StrategyUtils.FindMercenaryForName("奈法利安", mercenaries);
+			bool flag15 = mercenary16 != null;
+			if (flag15)
+			{
+				Target target8 = StrategyUtils.FindMinHealthTarget(targets);
+				List<BattleTarget> list15 = list;
+				BattleTarget battleTarget14 = new BattleTarget();
+				battleTarget14.TargetId = ((target8 != null) ? target8.Id : -1);
+				Skill skill17 = StrategyUtils.FindSkillForName("暗影烈焰", mercenary16);
+				battleTarget14.SkillId = ((skill17 != null) ? skill17.Id : -1);
+				list15.Add(battleTarget14);
+			}
+			Mercenary mercenary17 = StrategyUtils.FindMercenaryForName("希奈丝特拉", mercenaries);
+			bool flag16 = mercenary17 != null;
+			if (flag16)
+			{
+				Target target9 = StrategyUtils.FindMinHealthTarget(targets);
+				List<BattleTarget> list16 = list;
+				BattleTarget battleTarget15 = new BattleTarget();
+				Skill skill18 = StrategyUtils.FindSkillForName("暮光灭绝", mercenary17);
+				battleTarget15.SkillId = ((skill18 != null) ? skill18.Id : -1);
+				list16.Add(battleTarget15);
+				List<BattleTarget> list17 = list;
+				BattleTarget battleTarget16 = new BattleTarget();
+				battleTarget16.TargetId = ((target9 != null) ? target9.Id : -1);
+				Skill skill19 = StrategyUtils.FindSkillForName("法力壁垒", mercenary17);
+				battleTarget16.SkillId = ((skill19 != null) ? skill19.Id : -1);
+				list17.Add(battleTarget16);
+			}
 			return list;
 		}
 
-		// Token: 0x06000006 RID: 6 RVA: 0x00002A74 File Offset: 0x00000C74
+		// Token: 0x0600000F RID: 15 RVA: 0x00003814 File Offset: 0x00001A14
 		public string Name()
 		{
 			return FireStrategy.StrategyName;
 		}
 
-		// Token: 0x04000002 RID: 2
-		public static string StrategyName = "PVE火焰队策略";
+		// Token: 0x04000004 RID: 4
+		public static string StrategyName = "PVE策略";
 	}
 }

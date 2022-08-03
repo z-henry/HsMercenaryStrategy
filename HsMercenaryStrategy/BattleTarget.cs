@@ -12,12 +12,22 @@ namespace HsMercenaryStrategy
 	public class BattleTarget
 	{
 
-		// Token: 0x04000007 RID: 7
 		public int TargetId = -1;
-
-		// Token: 0x04000008 RID: 8
 		public int SkillId = -1;
-
+		public string SkillName = "";
 		public TARGETTYPE TargetType = TARGETTYPE.UNSPECIFIED;
+		public int SubSkillIndex = -1;
+
+		public BattleTarget() 
+		{ 
+		}
+
+		public BattleTarget(int _skill, string _skillname, int _subskillindex = -1, TARGETTYPE _targettype = TARGETTYPE.UNSPECIFIED) 
+		{
+			SkillId = _skill;
+			TargetType = _targettype;
+			SkillName = _skillname;
+			SubSkillIndex = _subskillindex;
+		}
 	}
 }
