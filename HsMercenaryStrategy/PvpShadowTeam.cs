@@ -17,8 +17,8 @@ namespace HsMercenaryStrategy
 			Mercenary 艾萨拉女王 = StrategyUtils.FindMercenaryForName("艾萨拉女王", mercenaries);
 			Mercenary 巫妖王 = StrategyUtils.FindMercenaryForName("巫妖王", mercenaries);
 			Mercenary 希奈丝特拉 = StrategyUtils.FindMercenaryForName("希奈丝特拉", mercenaries);
-
 			Target minHPTarget = StrategyUtils.FindMinHealthTarget(targets_opposite);
+
 			if (亚煞极 != null)
 			{
 				list.Add(new BattleTarget()

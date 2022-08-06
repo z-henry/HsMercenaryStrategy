@@ -3,10 +3,10 @@ using System.Collections.Generic;
 
 namespace HsMercenaryStrategy
 {
-	// Token: 0x02000005 RID: 5
+	
 	public class FireStrategy : IStrategy
 	{
-		// Token: 0x0600000E RID: 14 RVA: 0x00003228 File Offset: 0x00001428
+		
 		public List<BattleTarget> GetBattleTargets(List<Mercenary> mercenaries, List<Target> targets, List<Target> targets_friendly)
 		{
 			List<BattleTarget> list = new List<BattleTarget>();
@@ -221,13 +221,13 @@ namespace HsMercenaryStrategy
 			return list;
 		}
 
-		// Token: 0x0600000F RID: 15 RVA: 0x00003814 File Offset: 0x00001A14
+		
 		public string Name()
 		{
 			return FireStrategy.StrategyName;
 		}
 
-		// Token: 0x04000004 RID: 4
+		
 		public static string StrategyName = "PVE策略";
 	}
 }
