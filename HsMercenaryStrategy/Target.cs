@@ -13,19 +13,12 @@ namespace HsMercenaryStrategy
 	
 	public class Target
 	{
-		
 		public int Id = -1;
-
-		
 		public string Name;
-
-		
 		public int Health;
-
-		
 		public int Speed;
-
 		public int DefHealth;
 		public TAG_ROLE Role;
+		public bool Enable;
 	}
 }

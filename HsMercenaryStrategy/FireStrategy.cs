@@ -6,7 +6,11 @@ namespace HsMercenaryStrategy
 	
 	public class FireStrategy : IStrategy
 	{
-		
+
+		public (int hand_index, int play_index) GetEnterOrder(List<Mercenary> hand_mercenaries, List<Mercenary> play_mercenaries)
+		{
+			return (0, play_mercenaries.Count);
+		}
 		public List<BattleTarget> GetBattleTargets(List<Mercenary> mercenaries, List<Target> targets, List<Target> targets_friendly)
 		{
 			List<BattleTarget> list = new List<BattleTarget>();
@@ -218,10 +222,11 @@ namespace HsMercenaryStrategy
 				battleTarget16.SkillId = ((skill19 != null) ? skill19.Id : -1);
 				list17.Add(battleTarget16);
 			}
+
 			return list;
 		}
 
-		
+
 		public string Name()
 		{
 			return FireStrategy.StrategyName;

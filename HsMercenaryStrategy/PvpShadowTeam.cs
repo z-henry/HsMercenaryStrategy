@@ -7,6 +7,10 @@ namespace HsMercenaryStrategy
 	public class PvpShadowTeam : IStrategy
 	{
 
+		public (int hand_index, int play_index) GetEnterOrder(List<Mercenary> hand_mercenaries, List<Mercenary> play_mercenaries)
+		{
+			return (0, play_mercenaries.Count);
+		}
 		public List<BattleTarget> GetBattleTargets(List<Mercenary> mercenaries, List<Target> targets_opposite, List<Target> targets_friendly)
 		{
 			List<BattleTarget> list = new List<BattleTarget>();
@@ -124,7 +128,7 @@ namespace HsMercenaryStrategy
 			return list;
 		}
 
-		
+
 		public string Name()
 		{
 			return PvpShadowTeam.StrategyName;

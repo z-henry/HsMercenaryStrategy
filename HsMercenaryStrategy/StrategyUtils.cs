@@ -12,6 +12,10 @@ namespace HsMercenaryStrategy
 		{
 			return mercenaries.Find((Mercenary m) => m.Name == name);
 		}
+		public static int FindMercenaryIndexForName(string name, List<Mercenary> mercenaries)
+		{
+			return mercenaries.FindIndex((Mercenary m) => m.Name == name);
+		}
 
 
 		public static Skill FindSkillForName(string name, Mercenary mercenary)
@@ -62,6 +66,27 @@ namespace HsMercenaryStrategy
 			}
 			return null;
 		}
+		public static Target FindSpecNameTarget(string name, List<Target> targetEntities)
+		{
+			if (targetEntities.Count > 0)
+			{
+				return targetEntities.Find((Target i) => i.Name == name);
+			}
+			return null;
+		}
+		public static int GetTargetId(List<Target> targetEntities)
+		{
+			foreach (var target in targetEntities)
+			{
+				if (target == null)
+					continue;
 
+				if (target.Enable == false)
+					continue;
+
+				return target.Id;
+			}
+			return -1;
+		}
 	}
 }
