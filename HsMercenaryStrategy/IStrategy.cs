@@ -7,9 +7,9 @@ namespace HsMercenaryStrategy
 	public interface IStrategy
 	{
 
-		List<BattleTarget> GetBattleTargets(List<Mercenary> mercenaries, List<Target> targets_opposite, List<Target> targets_friendly);
+		List<BattleTarget> GetBattleTargets(List<Target> targets_opposite, List<Target> targets_friendly);
 
-		(int hand_index, int play_index) GetEnterOrder(List<Mercenary> hand_mercenaries, List<Mercenary> play_mercenaries);
+		(int hand_index, int play_index) GetEnterOrder(List<Target> hand_mercenaries, List<Target> play_mercenaries);
 
 		string Name();
 	}

@@ -1,4 +1,4 @@
-﻿using System;
+﻿using System.Collections.Generic;
 
 namespace HsMercenaryStrategy
 {
@@ -20,5 +20,6 @@ namespace HsMercenaryStrategy
 		public int DefHealth;
 		public TAG_ROLE Role;
 		public bool Enable;
+		public List<Skill> Skills;
 	}
 }

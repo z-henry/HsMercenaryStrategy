@@ -42,13 +42,10 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="IStrategy.cs" />
-    <Compile Include="Mercenary.cs" />
     <Compile Include="FireStrategy.cs" />
+    <Compile Include="Out.cs" />
     <Compile Include="PvpArcaneDragon.cs" />
-    <Compile Include="PvpShadowSword.cs" />
     <Compile Include="PvpShadowTeam.cs" />
-    <Compile Include="PvpSnowKing.cs" />
-    <Compile Include="PvpValilla.cs" />
     <Compile Include="Target.cs" />
     <Compile Include="Skill.cs" />
     <Compile Include="StrategyUtils.cs" />

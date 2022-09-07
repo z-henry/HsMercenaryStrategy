@@ -7,19 +7,19 @@ namespace HsMercenaryStrategy
 	public class FireStrategy : IStrategy
 	{
 
-		public (int hand_index, int play_index) GetEnterOrder(List<Mercenary> hand_mercenaries, List<Mercenary> play_mercenaries)
+		public (int hand_index, int play_index) GetEnterOrder(List<Target> hand_mercenaries, List<Target> play_mercenaries)
 		{
 			return (0, play_mercenaries.Count);
 		}
-		public List<BattleTarget> GetBattleTargets(List<Mercenary> mercenaries, List<Target> targets, List<Target> targets_friendly)
+		public List<BattleTarget> GetBattleTargets(List<Target> targets, List<Target> targets_friendly)
 		{
 			List<BattleTarget> list = new List<BattleTarget>();
-			Mercenary mercenary;
-			if ((mercenary = StrategyUtils.FindMercenaryForName("安东尼", mercenaries)) == null)
+			Target mercenary;
+			if ((mercenary = StrategyUtils.FindMercenaryForName("安东尼", targets_friendly)) == null)
 			{
-				mercenary = (StrategyUtils.FindMercenaryForName("赤精", mercenaries) ?? StrategyUtils.FindMercenaryForName("巴琳达", mercenaries));
+				mercenary = (StrategyUtils.FindMercenaryForName("赤精", targets_friendly) ?? StrategyUtils.FindMercenaryForName("巴琳达", targets_friendly));
 			}
-			Mercenary mercenary2 = mercenary;
+			Target mercenary2 = mercenary;
 			Target target = StrategyUtils.FindMaxHealthTarget(targets);
 			bool flag = mercenary2 != null;
 			if (flag)
@@ -49,7 +49,7 @@ namespace HsMercenaryStrategy
 				battleTarget.SkillId = skillId;
 				list2.Add(battleTarget);
 			}
-			Mercenary mercenary3 = StrategyUtils.FindMercenaryForName("迦顿", mercenaries);
+			Target mercenary3 = StrategyUtils.FindMercenaryForName("迦顿", targets_friendly);
 			bool flag2 = mercenary3 != null;
 			if (flag2)
 			{
@@ -59,7 +59,7 @@ namespace HsMercenaryStrategy
 				battleTarget2.SkillId = ((skill4 != null) ? skill4.Id : -1);
 				list3.Add(battleTarget2);
 			}
-			Mercenary mercenary4 = StrategyUtils.FindMercenaryForName("拉格纳罗斯", mercenaries);
+			Target mercenary4 = StrategyUtils.FindMercenaryForName("拉格纳罗斯", targets_friendly);
 			bool flag3 = mercenary4 != null;
 			if (flag3)
 			{
@@ -69,7 +69,7 @@ namespace HsMercenaryStrategy
 				battleTarget3.SkillId = ((skill5 != null) ? skill5.Id : -1);
 				list4.Add(battleTarget3);
 			}
-			Mercenary mercenary5 = StrategyUtils.FindMercenaryForName("水元素", mercenaries);
+			Target mercenary5 = StrategyUtils.FindMercenaryForName("水元素", targets_friendly);
 			bool flag4 = mercenary5 != null;
 			if (flag4)
 			{
@@ -81,7 +81,7 @@ namespace HsMercenaryStrategy
 					SkillId = ((skill6 != null) ? skill6.Id : -1)
 				});
 			}
-			Mercenary mercenary6 = StrategyUtils.FindMercenaryForName("瓦尔登·晨拥", mercenaries);
+			Target mercenary6 = StrategyUtils.FindMercenaryForName("瓦尔登·晨拥", targets_friendly);
 			bool flag5 = mercenary6 != null;
 			if (flag5)
 			{
@@ -91,7 +91,7 @@ namespace HsMercenaryStrategy
 				battleTarget4.SkillId = ((skill7 != null) ? skill7.Id : -1);
 				list5.Add(battleTarget4);
 			}
-			Mercenary mercenary7 = StrategyUtils.FindMercenaryForName("冰雪之王洛克霍拉", mercenaries);
+			Target mercenary7 = StrategyUtils.FindMercenaryForName("冰雪之王洛克霍拉", targets_friendly);
 			bool flag6 = mercenary7 != null;
 			if (flag6)
 			{
@@ -101,7 +101,7 @@ namespace HsMercenaryStrategy
 				battleTarget5.SkillId = ((skill8 != null) ? skill8.Id : -1);
 				list6.Add(battleTarget5);
 			}
-			Mercenary mercenary8 = StrategyUtils.FindMercenaryForName("吉安娜·普罗德摩尔", mercenaries);
+			Target mercenary8 = StrategyUtils.FindMercenaryForName("吉安娜·普罗德摩尔", targets_friendly);
 			bool flag7 = mercenary8 != null;
 			if (flag7)
 			{
@@ -112,7 +112,7 @@ namespace HsMercenaryStrategy
 				battleTarget6.SkillId = ((skill9 != null) ? skill9.Id : -1);
 				list7.Add(battleTarget6);
 			}
-			Mercenary mercenary9 = StrategyUtils.FindMercenaryForName("珑心", mercenaries);
+			Target mercenary9 = StrategyUtils.FindMercenaryForName("珑心", targets_friendly);
 			bool flag8 = mercenary9 != null;
 			if (flag8)
 			{
@@ -124,7 +124,7 @@ namespace HsMercenaryStrategy
 				battleTarget7.SkillId = ((skill10 != null) ? skill10.Id : -1);
 				list8.Add(battleTarget7);
 			}
-			Mercenary mercenary10 = StrategyUtils.FindMercenaryForName("泰兰德·语风", mercenaries);
+			Target mercenary10 = StrategyUtils.FindMercenaryForName("泰兰德·语风", targets_friendly);
 			bool flag9 = mercenary10 != null;
 			if (flag9)
 			{
@@ -134,7 +134,7 @@ namespace HsMercenaryStrategy
 				battleTarget8.SkillId = ((skill11 != null) ? skill11.Id : -1);
 				list9.Add(battleTarget8);
 			}
-			Mercenary mercenary11 = StrategyUtils.FindMercenaryForName("重拳先生", mercenaries);
+			Target mercenary11 = StrategyUtils.FindMercenaryForName("重拳先生", targets_friendly);
 			bool flag10 = mercenary11 != null;
 			if (flag10)
 			{
@@ -146,7 +146,7 @@ namespace HsMercenaryStrategy
 				battleTarget9.SkillId = ((skill12 != null) ? skill12.Id : -1);
 				list10.Add(battleTarget9);
 			}
-			Mercenary mercenary12 = StrategyUtils.FindMercenaryForName("海盗帕奇斯", mercenaries);
+			Target mercenary12 = StrategyUtils.FindMercenaryForName("海盗帕奇斯", targets_friendly);
 			bool flag11 = mercenary12 != null;
 			if (flag11)
 			{
@@ -158,7 +158,7 @@ namespace HsMercenaryStrategy
 				battleTarget10.SkillId = ((skill13 != null) ? skill13.Id : -1);
 				list11.Add(battleTarget10);
 			}
-			Mercenary mercenary13 = StrategyUtils.FindMercenaryForName("玛法里奥·怒风", mercenaries);
+			Target mercenary13 = StrategyUtils.FindMercenaryForName("玛法里奥·怒风", targets_friendly);
 			bool flag12 = mercenary13 != null;
 			if (flag12)
 			{
@@ -170,7 +170,7 @@ namespace HsMercenaryStrategy
 				battleTarget11.SkillId = ((skill14 != null) ? skill14.Id : -1);
 				list12.Add(battleTarget11);
 			}
-			Mercenary mercenary14 = StrategyUtils.FindMercenaryForName("古夫·符文图腾", mercenaries);
+			Target mercenary14 = StrategyUtils.FindMercenaryForName("古夫·符文图腾", targets_friendly);
 			bool flag13 = mercenary14 != null;
 			if (flag13)
 			{
@@ -182,7 +182,7 @@ namespace HsMercenaryStrategy
 				battleTarget12.SkillId = ((skill15 != null) ? skill15.Id : -1);
 				list13.Add(battleTarget12);
 			}
-			Mercenary mercenary15 = StrategyUtils.FindMercenaryForName("布鲁坎", mercenaries);
+			Target mercenary15 = StrategyUtils.FindMercenaryForName("布鲁坎", targets_friendly);
 			bool flag14 = mercenary15 != null;
 			if (flag14)
 			{
@@ -193,7 +193,7 @@ namespace HsMercenaryStrategy
 				battleTarget13.SkillId = ((skill16 != null) ? skill16.Id : -1);
 				list14.Add(battleTarget13);
 			}
-			Mercenary mercenary16 = StrategyUtils.FindMercenaryForName("奈法利安", mercenaries);
+			Target mercenary16 = StrategyUtils.FindMercenaryForName("奈法利安", targets_friendly);
 			bool flag15 = mercenary16 != null;
 			if (flag15)
 			{
@@ -205,7 +205,7 @@ namespace HsMercenaryStrategy
 				battleTarget14.SkillId = ((skill17 != null) ? skill17.Id : -1);
 				list15.Add(battleTarget14);
 			}
-			Mercenary mercenary17 = StrategyUtils.FindMercenaryForName("希奈丝特拉", mercenaries);
+			Target mercenary17 = StrategyUtils.FindMercenaryForName("希奈丝特拉", targets_friendly);
 			bool flag16 = mercenary17 != null;
 			if (flag16)
 			{

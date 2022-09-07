@@ -8,17 +8,22 @@ namespace HsMercenaryStrategy
 	public static class StrategyUtils
 	{
 
-		public static Mercenary FindMercenaryForName(string name, List<Mercenary> mercenaries)
+		public static Target FindMercenaryForName(string name, List<Target> mercenaries)
 		{
-			return mercenaries.Find((Mercenary m) => m.Name == name);
+			return mercenaries.Find((Target m) => m.Name == name);
 		}
-		public static int FindMercenaryIndexForName(string name, List<Mercenary> mercenaries)
+		public static Target FindMercenaryForNameInclude(string name, List<Target> mercenaries)
 		{
-			return mercenaries.FindIndex((Mercenary m) => m.Name == name);
+			return mercenaries.Find((Target m) => m.Name.Contains(name));
+		}
+
+		public static int FindMercenaryIndexForName(string name, List<Target> mercenaries)
+		{
+			return mercenaries.FindIndex((Target m) => m.Name == name);
 		}
 
 
-		public static Skill FindSkillForName(string name, Mercenary mercenary)
+		public static Skill FindSkillForName(string name, Target mercenary)
 		{
 			return mercenary.Skills.Find((Skill s) => s.Name == name);
 		}
@@ -46,14 +51,23 @@ namespace HsMercenaryStrategy
 		}
 
 
-		public static Target FindMinHealthTarget(List<Target> targetEntities)
+		public static Target FindMinHealthTarget(List<Target> targetEntities, TAG_ROLE? role = null)
 		{
-			if (targetEntities.Count > 0)
-			{
-				int health = Enumerable.Min<Target>(targetEntities, (Target i) => i.Health);
-				return targetEntities.Find((Target i) => i.Health == health);
-			}
-			return null;
+			if (targetEntities.Count <= 0)
+				return null;
+
+			int health_global = Enumerable.Min<Target>(targetEntities, (Target i) => i.Health);
+			var target_global = targetEntities.Find((Target i) => i.Health == health_global);
+			if (role == null)
+				return target_global;
+
+			var targetEntities_Spec = targetEntities.FindAll((Target i) => i.Role == role);
+			if (targetEntities_Spec.Count <= 0)
+				return target_global;
+
+			int health_spec = Enumerable.Min<Target>(targetEntities_Spec, (Target i) => i.Health);
+			var target_spec = targetEntities_Spec.Find((Target i) => i.Health == health_spec);
+			return Math.Floor((double)health_spec / 2) <= health_global ? target_spec : target_global;
 		}
 
 		public static Target FindMaxLossHealthTarget(List<Target> targetEntities)
@@ -74,7 +88,7 @@ namespace HsMercenaryStrategy
 			}
 			return null;
 		}
-		public static int GetTargetId(List<Target> targetEntities)
+		public static Target GetTarget(List<Target> targetEntities)
 		{
 			foreach (var target in targetEntities)
 			{
@@ -84,9 +98,9 @@ namespace HsMercenaryStrategy
 				if (target.Enable == false)
 					continue;
 
-				return target.Id;
+				return target;
 			}
-			return -1;
+			return null;
 		}
 	}
 }

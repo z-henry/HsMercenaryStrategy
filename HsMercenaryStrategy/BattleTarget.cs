@@ -13,6 +13,7 @@ namespace HsMercenaryStrategy
 	{
 
 		public int TargetId = -1;
+		public string TargetName = "";
 		public int SkillId = -1;
 		public string SkillName = "";
 		public TARGETTYPE TargetType = TARGETTYPE.UNSPECIFIED;
