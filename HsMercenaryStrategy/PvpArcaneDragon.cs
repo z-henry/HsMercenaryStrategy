@@ -16,7 +16,7 @@ namespace HsMercenaryStrategy
 				return (0, 鞭笞者特里高雷 + 1);
 			return (0, play_mercenaries.Count);
 		}
-		public List<BattleTarget> GetBattleTargets(List<Target> targets_opposite_all, List<Target> targets_friendly_all)
+		public List<BattleTarget> GetBattleTargets(int turn, List<Target> targets_opposite_all, List<Target> targets_friendly_all, List<Target> targets_opposite_graveyrad)
 		{
 
 			List<BattleTarget> list = new List<BattleTarget>();

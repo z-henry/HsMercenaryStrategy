@@ -102,5 +102,20 @@ namespace HsMercenaryStrategy
 			}
 			return null;
 		}
+
+		public static bool Relevance_Shadow(List<Target> targetEntities)
+		{
+			string[] shadowteam =
+			{
+				"魔像师卡扎库斯","沃金","艾萨拉女王"
+			};
+			int relevance = 0;
+			foreach (var iter in targetEntities)
+			{
+				if (Array.IndexOf(shadowteam, iter.Name) != -1)
+					relevance++;
+			}
+			return relevance >= 2;
+		}
 	}
 }

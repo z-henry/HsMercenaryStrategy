@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Linq;
 
 namespace HsMercenaryStrategy
 {
@@ -11,7 +12,7 @@ namespace HsMercenaryStrategy
 		{
 			return (0, play_mercenaries.Count);
 		}
-		public List<BattleTarget> GetBattleTargets(List<Target> targets_opposite_all, List<Target> targets_friendly_all)
+		public List<BattleTarget> GetBattleTargets(int turn, List<Target> targets_opposite_all, List<Target> targets_friendly_all, List<Target> targets_opposite_graveyrad)
 		{
 			List<BattleTarget> list = new List<BattleTarget>();
 			var targets_opposite_valid = targets_opposite_all.FindAll((Target t) => t.Enable == true);
@@ -69,7 +70,37 @@ namespace HsMercenaryStrategy
 					}
 					else if (merc_iter.Name == "魔像师卡扎库斯")
 					{
-						if (null != StrategyUtils.FindMercenaryForName("沃金", targets_friendly_all))
+						if (true == StrategyUtils.Relevance_Shadow(targets_opposite_all.Concat(targets_opposite_graveyrad).ToList<Target>()))
+						{
+							if(turn<3)
+							{
+								list.Add(new BattleTarget()
+								{
+									SkillId = StrategyUtils.FindSkillForName("构筑魔像", merc_iter)?.Id ?? -1,
+									SubSkillIndex = 2,
+									SkillName = "构筑魔像-2",
+								});
+							}
+							else
+							{
+								list.Add(new BattleTarget()
+								{
+									SkillId = StrategyUtils.FindSkillForName("暗影之爪", merc_iter)?.Id ?? -1,
+									SkillName = "暗影之爪",
+								});
+							}
+						}
+						else if (null != StrategyUtils.FindMercenaryForName("瓦尔登·晨拥", targets_opposite_all) ||
+							null != StrategyUtils.FindMercenaryForName("亚煞极", targets_friendly_all))
+						{
+							list.Add(new BattleTarget()
+							{
+								SkillId = StrategyUtils.FindSkillForName("构筑魔像", merc_iter)?.Id ?? -1,
+								SubSkillIndex = 1,
+								SkillName = "构筑魔像-1",
+							});
+						}
+						else if (null != StrategyUtils.FindMercenaryForName("沃金", targets_friendly_all))
 						{
 							list.Add(new BattleTarget()
 							{
@@ -85,15 +116,6 @@ namespace HsMercenaryStrategy
 								SkillId = StrategyUtils.FindSkillForName("构筑魔像", merc_iter)?.Id ?? -1,
 								SubSkillIndex = 2,
 								SkillName = "构筑魔像-2",
-							});
-						}
-						else if (null != StrategyUtils.FindMercenaryForName("亚煞极", targets_friendly_all))
-						{
-							list.Add(new BattleTarget()
-							{
-								SkillId = StrategyUtils.FindSkillForName("构筑魔像", merc_iter)?.Id ?? -1,
-								SubSkillIndex = 1,
-								SkillName = "构筑魔像-1",
 							});
 						}
 						else if (null != StrategyUtils.FindMercenaryForName("巫妖王", targets_friendly_all))
@@ -232,7 +254,9 @@ namespace HsMercenaryStrategy
 					}
 					else if (merc_iter.Name == "巫妖王")
 					{
-						if (null != StrategyUtils.FindMercenaryForName("希尔瓦娜斯·风行者", targets_friendly_all))
+
+						if (null != StrategyUtils.FindMercenaryForName("希尔瓦娜斯·风行者", targets_friendly_all) &&
+							null != StrategyUtils.FindMaxLossHealthTarget(targets_friendly))
 						{
 							List<Target> focusTargets = new List<Target>();
 							focusTargets.Add(StrategyUtils.FindMaxLossHealthTarget(targets_friendly));
@@ -286,7 +310,9 @@ namespace HsMercenaryStrategy
 						});
 
 					}
-					else if (merc_iter.Name.IndexOf("大型魔像") == 0)
+					else if (merc_iter.Name.IndexOf("大型魔像") == 0 ||
+						merc_iter.Name.IndexOf("超级魔像") == 0 ||
+						merc_iter.Name.IndexOf("小型魔像") == 0)
 					{
 						List<Target> focusTargets = new List<Target>();
 						focusTargets.Add(StrategyUtils.FindMinHealthTarget(targets_opposite_valid));
@@ -300,21 +326,9 @@ namespace HsMercenaryStrategy
 						});
 
 					}
-					else if (merc_iter.Name.IndexOf("超级魔像") == 0)
-					{
-						List<Target> focusTargets = new List<Target>();
-						focusTargets.Add(StrategyUtils.FindMinHealthTarget(targets_opposite_valid));
-						Target common_target = StrategyUtils.GetTarget(focusTargets);
-						list.Add(new BattleTarget()
-						{
-							TargetId = common_target?.Id ?? -1,
-							TargetName = common_target?.Name ?? "",
-							SkillId = StrategyUtils.FindSkillForName("攻击", merc_iter)?.Id ?? -1,
-							SkillName = "攻击",
-						});
-
-					}
-					else if (merc_iter.Name.IndexOf("盔中寄居蟹") == 0)
+					else if (merc_iter.Name.IndexOf("盔中寄居蟹") == 0 ||
+						merc_iter.Name.IndexOf("剑鱼") == 0 ||
+						merc_iter.Name.IndexOf("闪光翻车鱼") == 0)
 					{
 						list.Add(new BattleTarget()
 						{
@@ -322,23 +336,6 @@ namespace HsMercenaryStrategy
 							NeedActive = false,
 						});
 
-					}
-					else if (merc_iter.Name.IndexOf("剑鱼") == 0)
-					{
-						list.Add(new BattleTarget()
-						{
-							MercName = merc_iter.Name,
-							NeedActive = false,
-						});
-					}
-					else if (merc_iter.Name.IndexOf("闪光翻车鱼") == 0)
-					{
-
-						list.Add(new BattleTarget()
-						{
-							MercName = merc_iter.Name,
-							NeedActive = false,
-						});
 					}
 				}
 			}

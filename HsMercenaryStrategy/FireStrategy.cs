@@ -11,7 +11,7 @@ namespace HsMercenaryStrategy
 		{
 			return (0, play_mercenaries.Count);
 		}
-		public List<BattleTarget> GetBattleTargets(List<Target> targets, List<Target> targets_friendly)
+		public List<BattleTarget> GetBattleTargets(int turn, List<Target> targets, List<Target> targets_friendly, List<Target> targets_opposite_graveyrad)
 		{
 			List<BattleTarget> list = new List<BattleTarget>();
 			Target mercenary;
