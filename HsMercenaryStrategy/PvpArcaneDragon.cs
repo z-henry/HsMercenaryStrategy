@@ -23,223 +23,284 @@ namespace HsMercenaryStrategy
 
 			try
 			{
-				var targets_opposite = targets_opposite_all.FindAll((Target t) => t.Enable == true);
+				var targets_opposite_valid = targets_opposite_all.FindAll((Target t) => t.Enable == true);
 				var targets_friendly = targets_friendly_all.FindAll((Target t) => t.Enable == true);
-				Target 奈法利安 = StrategyUtils.FindMercenaryForName("奈法利安", targets_friendly_all);
-				Target 鞭笞者特里高雷 = StrategyUtils.FindMercenaryForName("鞭笞者特里高雷", targets_friendly_all);
-				Target 雷诺 = StrategyUtils.FindMercenaryForName("雷诺·杰克逊", targets_friendly_all);
-				Target 穆克拉 = StrategyUtils.FindMercenaryForName("穆克拉", targets_friendly_all);
-				Target 米尔豪斯 = StrategyUtils.FindMercenaryForName("米尔豪斯·法力风暴", targets_friendly_all);
-				Target 凯恩 = StrategyUtils.FindMercenaryForName("凯恩·血蹄", targets_friendly_all);
-				Target 珑心 = StrategyUtils.FindMercenaryForName("珑心", targets_friendly_all);
-				Target 泰兰德 = StrategyUtils.FindMercenaryForName("泰兰德·语风", targets_friendly_all);
-				Target 龙人5 = StrategyUtils.FindMercenaryForName("龙人5", targets_friendly_all);
-				Target 盔中寄居蟹 = StrategyUtils.FindMercenaryForNameInclude("盔中寄居蟹", targets_friendly_all);
-				Target 剑鱼 = StrategyUtils.FindMercenaryForNameInclude("剑鱼", targets_friendly_all);
-				Target 闪光翻车鱼 = StrategyUtils.FindMercenaryForNameInclude("闪光翻车鱼", targets_friendly_all);
 
-
-				if (鞭笞者特里高雷 != null)
+				foreach (var merc_iter in targets_friendly_all)
 				{
-					list.Add(new BattleTarget()
+					if (merc_iter.Name == "奈法利安")
 					{
-						SkillId = StrategyUtils.FindSkillForName("反冲", 鞭笞者特里高雷)?.Id ?? -1,
-						SkillName = "反冲",
-					});
-				}
-				if (龙人5 != null)
-				{
-					List<Target> focusTargets = new List<Target>();
-					focusTargets.Add(StrategyUtils.FindMinHealthTarget(targets_opposite));
-					Target common_target = StrategyUtils.GetTarget(focusTargets);
+						List<Target> focusTargets = new List<Target>();
+						string[] preKills = new string[]
+						{   "鞭笞者特里高雷",
+							"梦魇毒蛇","安娜科德拉", "周卓","玛法里奥·怒风","古夫·符文图腾",
+							"沃金","魔像师卡扎库斯","艾萨拉女王","恩佐斯","希尔瓦娜斯·风行者",
+							"伊莉斯·逐星",
+							"冰雪之王洛克霍拉","巴琳达·斯通赫尔斯","泰兰德·语风", "希奈丝特拉",
+							"珑心", "米尔豪斯·法力风暴",
+						};
+						for (int i = 0; i < preKills.Length; i++)
+						{
+							focusTargets.Add(StrategyUtils.FindSpecNameTarget(preKills[i], targets_opposite_valid));
+						}
+						focusTargets.Add(StrategyUtils.FindMinHealthTarget(targets_opposite_valid));
+						Target common_target = StrategyUtils.GetTarget(focusTargets);
 
-					list.Add(new BattleTarget()
-					{
-						TargetId = common_target?.Id ?? -1,
-						TargetName = common_target?.Name ?? "",
-						SkillId = StrategyUtils.FindSkillForName("攻击", 龙人5)?.Id ?? -1,
-						SkillName = "攻击",
-					});
-				}
-				if (奈法利安 != null)
-				{
-					List<Target> focusTargets = new List<Target>();
-					focusTargets.Add(StrategyUtils.FindSpecNameTarget("鞭笞者特里高雷", targets_opposite));
-					focusTargets.Add(StrategyUtils.FindSpecNameTarget("吉安娜·普罗德摩尔", targets_opposite));
-					focusTargets.Add(StrategyUtils.FindSpecNameTarget("冰雪之王洛克霍拉", targets_opposite));
-					focusTargets.Add(StrategyUtils.FindSpecNameTarget("珑心", targets_opposite));
-					focusTargets.Add(StrategyUtils.FindSpecNameTarget("米尔豪斯·法力风暴", targets_opposite));
-					focusTargets.Add(StrategyUtils.FindSpecNameTarget("希尔瓦娜斯·风行者", targets_opposite));
-					focusTargets.Add(StrategyUtils.FindSpecNameTarget("沃金", targets_opposite));
-					focusTargets.Add(StrategyUtils.FindSpecNameTarget("周卓", targets_opposite));
-					focusTargets.Add(StrategyUtils.FindSpecNameTarget("恩佐斯", targets_opposite));
-					focusTargets.Add(StrategyUtils.FindSpecNameTarget("魔像师卡扎库斯", targets_opposite));
-					focusTargets.Add(StrategyUtils.FindMinHealthTarget(targets_opposite.FindAll((Target t) => t.Role != TAG_ROLE.NEUTRAL)));
-					focusTargets.Add(StrategyUtils.FindMinHealthTarget(targets_opposite));
-					Target common_target = StrategyUtils.GetTarget(focusTargets);
-
-					list.Add(new BattleTarget()
-					{
-						TargetId = common_target?.Id ?? -1,
-						TargetName = common_target?.Name ?? "",
-						SkillId = StrategyUtils.FindSkillForName("龙人突袭", 奈法利安)?.Id ?? -1,
-						SkillName = "龙人突袭",
-					});
-				}
-				if (穆克拉 != null)
-				{
-					List<Target> focusTargets = new List<Target>();
-					focusTargets.Add(StrategyUtils.FindMinHealthTarget(targets_opposite.FindAll((Target t) => t.Role != TAG_ROLE.NEUTRAL)));
-					focusTargets.Add(StrategyUtils.FindMinHealthTarget(targets_opposite));
-					Target common_target = StrategyUtils.GetTarget(focusTargets);
-
-					list.Add(new BattleTarget()
-					{
-						TargetId = common_target?.Id ?? -1,
-						TargetName = common_target?.Name ?? "",
-						SkillId = StrategyUtils.FindSkillForName("暴食香蕉", 穆克拉)?.Id ?? -1,
-						SkillName = "暴食香蕉",
-					});
-				}
-				if (凯恩 != null)
-				{
-					List<Target> focusTargets = new List<Target>();
-					focusTargets.Add(StrategyUtils.FindSpecNameTarget("泰兰德·语风", targets_opposite));
-					focusTargets.Add(StrategyUtils.FindSpecNameTarget("希奈丝特拉", targets_opposite));
-					focusTargets.Add(StrategyUtils.FindSpecNameTarget("迪亚波罗", targets_opposite));
-					focusTargets.Add(StrategyUtils.FindMinHealthTarget(targets_opposite.FindAll((Target t) => t.Role != TAG_ROLE.NEUTRAL)));
-					focusTargets.Add(StrategyUtils.FindMinHealthTarget(targets_opposite));
-					Target common_target = StrategyUtils.GetTarget(focusTargets);
-
-					if (珑心 != null || 奈法利安 != null)
-					{
 						list.Add(new BattleTarget()
 						{
-							SkillId = StrategyUtils.FindSkillForName("大地践踏", 凯恩)?.Id ?? -1,
-							SkillName = "大地践踏",
-						});
-						list.Add(new BattleTarget()
-						{
-							SkillId = StrategyUtils.FindSkillForName("坚韧光环", 凯恩)?.Id ?? -1,
-							SkillName = "坚韧光环",
+							TargetId = common_target?.Id ?? -1,
+							TargetName = common_target?.Name ?? "",
+							SkillId = StrategyUtils.FindSkillForName("龙人突袭", merc_iter)?.Id ?? -1,
+							SkillName = "龙人突袭",
 						});
 					}
-					else if (珑心 == null)
+					else if (merc_iter.Name == "鞭笞者特里高雷")
 					{
 						list.Add(new BattleTarget()
 						{
-							SkillId = StrategyUtils.FindSkillForName("大地践踏", 凯恩)?.Id ?? -1,
-							SkillName = "大地践踏",
+							SkillId = StrategyUtils.FindSkillForName("反冲", merc_iter)?.Id ?? -1,
+							SkillName = "反冲",
+						});
+					}
+					else if (merc_iter.Name == "雷诺·杰克逊")
+					{
+						var target_雷诺 = StrategyUtils.FindSpecNameTarget("雷诺·杰克逊", targets_friendly_all);
+						if (target_雷诺.DefHealth - target_雷诺.Health >= 15)
+						{
+							list.Add(new BattleTarget()
+							{
+								SkillId = StrategyUtils.FindSkillForName("宝藏是我的", merc_iter)?.Id ?? -1,
+								SkillName = "宝藏是我的",
+							});
+						}
+
+						List<Target> focusTargets = new List<Target>();
+						string[] preKills = new string[]
+						{   "奈法利安","鞭笞者特里高雷",
+							"梦魇毒蛇", "安娜科德拉",
+							"沃金",
+							"吉安娜·普罗德摩尔", "冰雪之王洛克霍拉",
+							"米尔豪斯·法力风暴" , "安东尼达斯"
+						};
+						for (int i = 0; i < preKills.Length; i++)
+						{
+							focusTargets.Add(StrategyUtils.FindSpecNameTarget(preKills[i], targets_opposite_valid));
+						}
+						focusTargets.Add(StrategyUtils.FindMinHealthTarget(targets_opposite_valid.FindAll((Target t) => t.Role == TAG_ROLE.TANK)));
+						focusTargets.Add(StrategyUtils.FindMinHealthTarget(targets_opposite_valid.FindAll((Target t) => t.Role != TAG_ROLE.NEUTRAL && t.Role != TAG_ROLE.INVALID)));
+						focusTargets.Add(StrategyUtils.FindMinHealthTarget(targets_opposite_valid));
+						Target common_target = StrategyUtils.GetTarget(focusTargets);
+						list.Add(new BattleTarget()
+						{
+							TargetId = common_target?.Id ?? -1,
+							TargetName = common_target?.Name ?? "",
+							SkillId = StrategyUtils.FindSkillForName("傲人肌肉", merc_iter)?.Id ?? -1,
+							SkillName = "傲人肌肉",
+						});
+					}
+					else if (merc_iter.Name == "奥妮克希亚")
+					{
+						List<Target> focusTargets = new List<Target>();
+						string[] preKills = new string[]
+						{   "鞭笞者特里高雷",
+							"梦魇毒蛇","安娜科德拉", "周卓","玛法里奥·怒风",
+							"沃金","魔像师卡扎库斯","艾萨拉女王","恩佐斯","希尔瓦娜斯·风行者",
+							"伊莉斯·逐星",
+							"冰雪之王洛克霍拉","巴琳达·斯通赫尔斯",
+						};
+						for (int i = 0; i < preKills.Length; i++)
+						{
+							focusTargets.Add(StrategyUtils.FindSpecNameTarget(preKills[i], targets_opposite_valid));
+						}
+						focusTargets.Add(StrategyUtils.FindMinHealthTarget(targets_opposite_valid.FindAll((Target t) => t.Role == TAG_ROLE.TANK)));
+						focusTargets.Add(StrategyUtils.FindMinHealthTarget(targets_opposite_valid.FindAll((Target t) => t.Role != TAG_ROLE.NEUTRAL && t.Role != TAG_ROLE.INVALID)));
+						focusTargets.Add(StrategyUtils.FindMinHealthTarget(targets_opposite_valid));
+						Target common_target = StrategyUtils.GetTarget(focusTargets);
+
+						list.Add(new BattleTarget()
+						{
+							SkillId = StrategyUtils.FindSkillForName("深呼吸", merc_iter)?.Id ?? -1,
+							SkillName = "深呼吸",
+						});
+						list.Add(new BattleTarget()
+						{
+							SkillId = StrategyUtils.FindSkillForName("清理巢穴", merc_iter)?.Id ?? -1,
+							SkillName = "清理巢穴",
 						});
 						list.Add(new BattleTarget()
 						{
 							TargetId = common_target?.Id ?? -1,
 							TargetName = common_target?.Name ?? "",
-							SkillId = StrategyUtils.FindSkillForName("先祖勾拳", 凯恩)?.Id ?? -1,
+							SkillId = StrategyUtils.FindSkillForName("傲慢的凡人", merc_iter)?.Id ?? -1,
+							SkillName = "傲慢的凡人",
+						});
+					}
+					else if (merc_iter.Name == "凯恩·血蹄")
+					{
+						List<Target> focusTargets = new List<Target>();
+
+						//打绿色
+						focusTargets.Add(StrategyUtils.FindMinHealthTarget(
+							targets_opposite_valid.FindAll((Target t) => t.Role == TAG_ROLE.CASTER)));
+						//打佣兵
+						focusTargets.Add(StrategyUtils.FindMinHealthTarget(
+							targets_opposite_valid.FindAll((Target t) => t.Role != TAG_ROLE.NEUTRAL && t.Role != TAG_ROLE.INVALID)));
+
+						Target common_target = StrategyUtils.GetTarget(focusTargets);
+
+						if (null != StrategyUtils.FindSpecNameTarget("奥妮克希亚", targets_friendly_all))
+						{
+							list.Add(new BattleTarget()
+							{
+								SkillId = StrategyUtils.FindSkillForName("坚韧光环", merc_iter)?.Id ?? -1,
+								SkillName = "坚韧光环",
+							});
+
+							list.Add(new BattleTarget()
+							{
+								SkillId = StrategyUtils.FindSkillForName("大地践踏", merc_iter)?.Id ?? -1,
+								SkillName = "大地践踏",
+							});
+						}
+						else
+						{
+							list.Add(new BattleTarget()
+							{
+								SkillId = StrategyUtils.FindSkillForName("大地践踏", merc_iter)?.Id ?? -1,
+								SkillName = "大地践踏",
+							});
+							if (targets_friendly_all.Count > 1)//如果有人需要加速
+								list.Add(new BattleTarget()
+								{
+									SkillId = StrategyUtils.FindSkillForName("坚韧光环", merc_iter)?.Id ?? -1,
+									SkillName = "坚韧光环",
+								});
+						}
+
+						list.Add(new BattleTarget()
+						{
+							TargetId = common_target?.Id ?? -1,
+							TargetName = common_target?.Name ?? "",
+							SkillId = StrategyUtils.FindSkillForName("先祖勾拳", merc_iter)?.Id ?? -1,
 							SkillName = "先祖勾拳",
 						});
+
 					}
-				}
-				if (泰兰德 != null)
-				{
-					list.Add(new BattleTarget()
-					{
-						SkillId = StrategyUtils.FindSkillForName("奥术齐射", 泰兰德)?.Id ?? -1,
-						SkillName = "奥术齐射",
-					});
-				}
-				if (米尔豪斯 != null)
-				{
-					List<Target> focusTargets = new List<Target>();
-					focusTargets.Add(StrategyUtils.FindMinHealthTarget(targets_opposite.FindAll((Target t) => t.Role != TAG_ROLE.NEUTRAL)));
-					focusTargets.Add(StrategyUtils.FindMinHealthTarget(targets_opposite));
-					Target common_target = StrategyUtils.GetTarget(focusTargets);
-
-					list.Add(new BattleTarget()
-					{
-						TargetId = common_target?.Id ?? -1,
-						TargetName = common_target?.Name ?? "",
-						SkillId = StrategyUtils.FindSkillForName("奥术箭", 米尔豪斯)?.Id ?? -1,
-						SkillName = "奥术箭",
-					});
-				}
-				if (珑心 != null)
-				{
-					List<Target> focusTargets = new List<Target>();
-					focusTargets.Add(StrategyUtils.FindMinHealthTarget(targets_opposite, TAG_ROLE.TANK));
-					Target common_target = StrategyUtils.GetTarget(focusTargets);
-
-					if (targets_opposite_all.Count > 2)
+					else if (merc_iter.Name == "泰兰德·语风")
 					{
 						list.Add(new BattleTarget()
 						{
-							SkillId = StrategyUtils.FindSkillForName("星火祝福", 珑心)?.Id ?? -1,
-							SkillName = "星火祝福",
+							SkillId = StrategyUtils.FindSkillForName("奥术齐射", merc_iter)?.Id ?? -1,
+							SkillName = "奥术齐射",
 						});
 					}
-					list.Add(new BattleTarget()
-					{
-						TargetId = common_target?.Id ?? -1,
-						TargetName = common_target?.Name ?? "",
-						SkillId = StrategyUtils.FindSkillForName("天神之息", 珑心)?.Id ?? -1,
-						SkillName = "天神之息",
-					});
-				}
-				if (雷诺 != null)
-				{
-					List<Target> focusTargets = new List<Target>();
-					focusTargets.Add(StrategyUtils.FindSpecNameTarget("奈法利安", targets_opposite));
-					focusTargets.Add(StrategyUtils.FindSpecNameTarget("鞭笞者特里高雷", targets_opposite));
-					focusTargets.Add(StrategyUtils.FindSpecNameTarget("吉安娜·普罗德摩尔", targets_opposite));
-					focusTargets.Add(StrategyUtils.FindSpecNameTarget("冰雪之王洛克霍拉", targets_opposite));
-					focusTargets.Add(StrategyUtils.FindSpecNameTarget("米尔豪斯·法力风暴", targets_opposite));
-					focusTargets.Add(StrategyUtils.FindSpecNameTarget("玉珑", targets_opposite));
-					focusTargets.Add(StrategyUtils.FindSpecNameTarget("沃金", targets_opposite));
-					focusTargets.Add(StrategyUtils.FindMinHealthTarget(targets_opposite.FindAll((Target t) => t.Role != TAG_ROLE.NEUTRAL)));
-					focusTargets.Add(StrategyUtils.FindMinHealthTarget(targets_opposite));
-					Target common_target = StrategyUtils.GetTarget(focusTargets);
-					var target_雷诺 = StrategyUtils.FindSpecNameTarget("雷诺·杰克逊", targets_friendly_all);
-					if (target_雷诺.DefHealth - target_雷诺.Health >= 15)
+					else if (merc_iter.Name == "米尔豪斯·法力风暴")
 					{
 						list.Add(new BattleTarget()
 						{
-							SkillId = StrategyUtils.FindSkillForName("宝藏是我的", 雷诺)?.Id ?? -1,
-							SkillName = "宝藏是我的",
+							SkillId = StrategyUtils.FindSkillForName("魔爆术", merc_iter)?.Id ?? -1,
+							SkillName = "魔爆术",
 						});
 					}
-					list.Add(new BattleTarget()
+					else if (merc_iter.Name == "穆克拉")
 					{
-						TargetId = common_target?.Id ?? -1,
-						TargetName = common_target?.Name ?? "",
-						SkillId = StrategyUtils.FindSkillForName("傲人肌肉", 雷诺)?.Id ?? -1,
-						SkillName = "傲人肌肉",
-					});
+						List<Target> focusTargets = new List<Target>();
+						string[] preKills = new string[]
+						{   "鞭笞者特里高雷",
+							"梦魇毒蛇","安娜科德拉", "周卓","玛法里奥·怒风","古夫·符文图腾",
+							"沃金","魔像师卡扎库斯","艾萨拉女王","恩佐斯","希尔瓦娜斯·风行者",
+							"伊莉斯·逐星",
+							"冰雪之王洛克霍拉","巴琳达·斯通赫尔斯","泰兰德·语风", "希奈丝特拉",
+							"珑心", "米尔豪斯·法力风暴",
+						};
+						for (int i = 0; i < preKills.Length; i++)
+						{
+							focusTargets.Add(StrategyUtils.FindSpecNameTarget(preKills[i], targets_opposite_valid));
+						}
+						focusTargets.Add(StrategyUtils.FindMinHealthTarget(targets_opposite_valid));
+						Target common_target = StrategyUtils.GetTarget(focusTargets);
 
-				}
+						list.Add(new BattleTarget()
+						{
+							TargetId = common_target?.Id ?? -1,
+							TargetName = common_target?.Name ?? "",
+							SkillId = StrategyUtils.FindSkillForName("暴食香蕉", merc_iter)?.Id ?? -1,
+							SkillName = "暴食香蕉",
+						});
+					}
+					else if (merc_iter.Name == "珑心")
+					{
+						if (targets_opposite_all.Count > 2)
+						{
+							list.Add(new BattleTarget()
+							{
+								SkillId = StrategyUtils.FindSkillForName("星火祝福", merc_iter)?.Id ?? -1,
+								SkillName = "星火祝福",
+							});
+						}
 
-				if (盔中寄居蟹 != null)
-				{
-					list.Add(new BattleTarget()
+						List<Target> focusTargets = new List<Target>();
+						string[] preKills = new string[]
+						{
+							"黄金猿","鞭笞者特里高雷","玉珑","冰雪之王洛克霍拉", "凯恩·血蹄" ,
+							"伊莉斯·逐星","巫妖王","穆克拉"
+						};
+						for (int i = 0; i < preKills.Length; i++)
+						{
+							focusTargets.Add(StrategyUtils.FindSpecNameTarget(preKills[i], targets_opposite_valid));
+						}
+						focusTargets.Add(StrategyUtils.FindMinHealthTarget(targets_opposite_valid, TAG_ROLE.TANK));
+						Target common_target = StrategyUtils.GetTarget(focusTargets);
+						list.Add(new BattleTarget()
+						{
+							TargetId = common_target?.Id ?? -1,
+							TargetName = common_target?.Name ?? "",
+							SkillId = StrategyUtils.FindSkillForName("天神之息", merc_iter)?.Id ?? -1,
+							SkillName = "天神之息",
+						});
+					}
+					else if (
+						merc_iter.Name.IndexOf("龙人") == 0 ||
+						merc_iter.Name.IndexOf("奥妮克希亚雏龙") == 0 ||
+						merc_iter.Name.IndexOf("穆克拉的大表哥") == 0
+						)
 					{
-						MercName = 盔中寄居蟹.Name,
-						NeedActive = false,
-					});
-				}
-				if (剑鱼 != null)
-				{
-					list.Add(new BattleTarget()
+						List<Target> focusTargets = new List<Target>();
+						string[] preKills = new string[]
+						{   "鞭笞者特里高雷",
+							"梦魇毒蛇","安娜科德拉", "周卓","玛法里奥·怒风",
+							"沃金","魔像师卡扎库斯","艾萨拉女王","恩佐斯","希尔瓦娜斯·风行者",
+							"伊莉斯·逐星",
+							"冰雪之王洛克霍拉","巴琳达·斯通赫尔斯","泰兰德·语风", "希奈丝特拉",
+							"珑心", "米尔豪斯·法力风暴",
+						};
+						for (int i = 0; i < preKills.Length; i++)
+						{
+							focusTargets.Add(StrategyUtils.FindSpecNameTarget(preKills[i], targets_opposite_valid));
+						}
+						focusTargets.Add(StrategyUtils.FindMinHealthTarget(targets_opposite_valid));
+						Target common_target = StrategyUtils.GetTarget(focusTargets);
+
+						list.Add(new BattleTarget()
+						{
+							TargetId = common_target?.Id ?? -1,
+							TargetName = common_target?.Name ?? "",
+							SkillId = StrategyUtils.FindSkillForName("攻击", merc_iter)?.Id ?? -1,
+							SkillName = "攻击",
+						});
+					}
+					else if (merc_iter.Name.IndexOf("盔中寄居蟹") == 0 ||
+						merc_iter.Name.IndexOf("剑鱼") == 0 ||
+						merc_iter.Name.IndexOf("闪光翻车鱼") == 0 ||
+						merc_iter.Name.IndexOf("黄金猿") == 0)
 					{
-						MercName = 剑鱼.Name,
-						NeedActive = false,
-					});
-				}
-				if (闪光翻车鱼 != null)
-				{
-					list.Add(new BattleTarget()
-					{
-						MercName = 闪光翻车鱼.Name,
-						NeedActive = false,
-					});
+						list.Add(new BattleTarget()
+						{
+							MercName = merc_iter.Name,
+							NeedActive = false,
+						});
+					}
+
 				}
 			}
 			catch (Exception ex)

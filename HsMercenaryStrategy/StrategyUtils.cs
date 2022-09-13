@@ -117,5 +117,19 @@ namespace HsMercenaryStrategy
 			}
 			return relevance >= 2;
 		}
+		public static bool Relevance_Pirate(List<Target> targetEntities)
+		{
+			string[] array = new string[]
+			{
+				"鞭笞者特里高雷","尤朵拉","伊莉斯·逐星"
+			};
+			int relevance = 0;
+			foreach (var iter in targetEntities)
+			{
+				if (Array.IndexOf(array, iter.Name) != -1)
+					relevance++;
+			}
+			return relevance >= 2;
+		}
 	}
 }

@@ -25,7 +25,7 @@
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
     <DebugType>pdbonly</DebugType>
     <Optimize>true</Optimize>
-    <OutputPath>..\..\hs-plugin\</OutputPath>
+    <OutputPath>Release\</OutputPath>
     <DefineConstants>TRACE</DefineConstants>
     <ErrorReport>prompt</ErrorReport>
     <WarningLevel>4</WarningLevel>
@@ -45,6 +45,7 @@
     <Compile Include="FireStrategy.cs" />
     <Compile Include="Out.cs" />
     <Compile Include="PvpArcaneDragon.cs" />
+    <Compile Include="PvpElderGods.cs" />
     <Compile Include="PvpShadowTeam.cs" />
     <Compile Include="Target.cs" />
     <Compile Include="Skill.cs" />
@@ -53,4 +54,7 @@
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <PropertyGroup>
+    <PostBuildEvent>$(ProjectDir)\install.bat</PostBuildEvent>
+  </PropertyGroup>
 </Project>
