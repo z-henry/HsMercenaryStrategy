@@ -103,11 +103,11 @@ namespace HsMercenaryStrategy
 			return null;
 		}
 
-		public static bool Relevance_Shadow(List<Target> targetEntities)
+		public static int Relevance_Shadow(List<Target> targetEntities)
 		{
 			string[] shadowteam =
 			{
-				"魔像师卡扎库斯","沃金","艾萨拉女王"
+				"魔像师卡扎库斯","沃金","艾萨拉女王","亚煞极"
 			};
 			int relevance = 0;
 			foreach (var iter in targetEntities)
@@ -115,9 +115,24 @@ namespace HsMercenaryStrategy
 				if (Array.IndexOf(shadowteam, iter.Name) != -1)
 					relevance++;
 			}
-			return relevance >= 2;
+			return relevance;
 		}
-		public static bool Relevance_Pirate(List<Target> targetEntities)
+		public static int Relevance_ElderGods(List<Target> targetEntities)
+		{
+			string[] shadowteam =
+			{
+				"恩佐斯","尤格-萨隆","亚煞极","克苏恩","变装大师"
+			};
+			int relevance = 0;
+			foreach (var iter in targetEntities)
+			{
+				if (Array.IndexOf(shadowteam, iter.Name) != -1)
+					relevance++;
+			}
+			return relevance;
+		}
+
+		public static int Relevance_Pirate(List<Target> targetEntities)
 		{
 			string[] array = new string[]
 			{
@@ -129,7 +144,50 @@ namespace HsMercenaryStrategy
 				if (Array.IndexOf(array, iter.Name) != -1)
 					relevance++;
 			}
-			return relevance >= 2;
+			return relevance;
 		}
+		public static int Relevance_SnowKing(List<Target> targetEntities)
+		{
+			string[] array = new string[]
+			{
+				"冰雪之王洛克霍拉","吉安娜·普罗德摩尔","瓦尔登·晨拥"
+			};
+			int relevance = 0;
+			foreach (var iter in targetEntities)
+			{
+				if (Array.IndexOf(array, iter.Name) != -1)
+					relevance++;
+			}
+			return relevance;
+		}
+		public static int Relevance_Snake(List<Target> targetEntities)
+		{
+			string[] array = new string[]
+			{
+				"安娜科德拉","游学者周卓","玉珑"
+			};
+			int relevance = 0;
+			foreach (var iter in targetEntities)
+			{
+				if (Array.IndexOf(array, iter.Name) != -1)
+					relevance++;
+			}
+			return relevance;
+		}
+		public static int Relevance_NagaAdvanture(List<Target> targetEntities)
+		{
+			string[] array = new string[]
+			{
+				"伊莉斯·逐星","艾萨拉女王","雷诺·杰克逊"
+			};
+			int relevance = 0;
+			foreach (var iter in targetEntities)
+			{
+				if (Array.IndexOf(array, iter.Name) != -1)
+					relevance++;
+			}
+			return relevance;
+		}
+
 	}
 }

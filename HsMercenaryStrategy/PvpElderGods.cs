@@ -10,7 +10,8 @@ namespace HsMercenaryStrategy
 
 
 		public static string StrategyName = "古神队";
-		public (int hand_index, int play_index) GetEnterOrder(List<Target> hand_mercenaries, List<Target> play_mercenaries)
+		public (int hand_index, int play_index) GetEnterOrder(List<Target> hand_mercenaries, List<Target> play_mercenaries, Dictionary<HsMercenaryStrategy.TAG_ROLE, int> dictOppositeRoleCount,
+			List<Target> targets_opposite, List<Target> targets_opposite_graveyrad)
 		{
 			int 变装大师 = StrategyUtils.FindMercenaryIndexForName("变装大师", play_mercenaries);
 			if (变装大师 == 0)
@@ -70,7 +71,7 @@ namespace HsMercenaryStrategy
 					}
 					else if (merc_iter.Name == "尤格-萨隆")
 					{
-						if (true == StrategyUtils.Relevance_Pirate(targets_opposite_all.Concat(targets_opposite_graveyrad).ToList<Target>()))
+						if (StrategyUtils.Relevance_Pirate(targets_opposite_all.Concat(targets_opposite_graveyrad).ToList<Target>())>=2)
 						{
 							List<Target> focusTargets = new List<Target>();
 							focusTargets.Add(StrategyUtils.FindSpecNameTarget("鞭笞者特里高雷", targets_opposite_valid));
@@ -115,7 +116,7 @@ namespace HsMercenaryStrategy
 						List<Target> focusTargets = new List<Target>();
 						string[] preKills = new string[]
 						{   "瓦莉拉·萨古纳尔","鞭笞者特里高雷",
-							"安娜科德拉", "周卓","克苏恩",
+							"安娜科德拉", "玉珑", "游学者周卓","克苏恩",
 							"沃金","艾萨拉女王","魔像师卡扎库斯","恩佐斯","希尔瓦娜斯·风行者",
 							"艾德温，迪菲亚首脑","尤朵拉","伊莉斯·逐星",
 							"冰雪之王洛克霍拉","巴琳达·斯通赫尔斯",
@@ -129,6 +130,7 @@ namespace HsMercenaryStrategy
 						if ((null != StrategyUtils.FindMercenaryForName("克苏恩", targets_friendly_all) && null == StrategyUtils.FindMercenaryForName("沃金", targets_friendly_all)) || 
 							turn <= 2)//前两个回合
 						{
+
 							list.Add(new BattleTarget()
 							{
 								SkillId = StrategyUtils.FindSkillForName("无羁之怒", merc_iter)?.Id ?? -1,
@@ -162,7 +164,7 @@ namespace HsMercenaryStrategy
 					{
 						List<Target> focusTargets = new List<Target>();
 						string[] preKills = new string[]
-						{   "周卓","鞭笞者特里高雷",
+						{   "游学者周卓","鞭笞者特里高雷",
 							"沃金","尤格-萨隆","贝恩·血蹄","艾萨拉女王","魔像师卡扎库斯","恩佐斯","希尔瓦娜斯·风行者",
 							"艾德温，迪菲亚首脑","伊莉斯·逐星",
 							"冰雪之王洛克霍拉","巴琳达·斯通赫尔斯",
@@ -229,7 +231,7 @@ namespace HsMercenaryStrategy
 					{
 						List<Target> focusTargets = new List<Target>();
 						string[] preKills = new string[]
-						{   "周卓",
+						{   "游学者周卓",
 							"艾萨拉女王","魔像师卡扎库斯","恩佐斯","希尔瓦娜斯·风行者",
 							"艾德温，迪菲亚首脑","伊莉斯·逐星","鞭笞者特里高雷",
 							"冰雪之王洛克霍拉","巴琳达·斯通赫尔斯",

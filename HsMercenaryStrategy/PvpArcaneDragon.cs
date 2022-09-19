@@ -7,7 +7,8 @@ namespace HsMercenaryStrategy
 	public class PvpArcaneDragon : IStrategy
 	{
 
-		public (int hand_index, int play_index) GetEnterOrder(List<Target> hand_mercenaries, List<Target> play_mercenaries)
+		public (int hand_index, int play_index) GetEnterOrder(List<Target> hand_mercenaries, List<Target> play_mercenaries, Dictionary<HsMercenaryStrategy.TAG_ROLE, int> dictOppositeRoleCount,
+			List<Target> targets_opposite, List<Target> targets_opposite_graveyrad)
 		{
 			int 鞭笞者特里高雷 = StrategyUtils.FindMercenaryIndexForName("鞭笞者特里高雷", play_mercenaries);
 			if (鞭笞者特里高雷 == 0)
@@ -33,7 +34,7 @@ namespace HsMercenaryStrategy
 						List<Target> focusTargets = new List<Target>();
 						string[] preKills = new string[]
 						{   "鞭笞者特里高雷",
-							"梦魇毒蛇","安娜科德拉", "周卓","玛法里奥·怒风","古夫·符文图腾",
+							"梦魇毒蛇","安娜科德拉", "游学者周卓","玛法里奥·怒风","古夫·符文图腾",
 							"沃金","魔像师卡扎库斯","艾萨拉女王","恩佐斯","希尔瓦娜斯·风行者",
 							"伊莉斯·逐星",
 							"冰雪之王洛克霍拉","巴琳达·斯通赫尔斯","泰兰德·语风", "希奈丝特拉",
@@ -103,7 +104,7 @@ namespace HsMercenaryStrategy
 						List<Target> focusTargets = new List<Target>();
 						string[] preKills = new string[]
 						{   "鞭笞者特里高雷",
-							"梦魇毒蛇","安娜科德拉", "周卓","玛法里奥·怒风",
+							"梦魇毒蛇","安娜科德拉", "游学者周卓","玛法里奥·怒风",
 							"沃金","魔像师卡扎库斯","艾萨拉女王","恩佐斯","希尔瓦娜斯·风行者",
 							"伊莉斯·逐星",
 							"冰雪之王洛克霍拉","巴琳达·斯通赫尔斯",
@@ -207,7 +208,7 @@ namespace HsMercenaryStrategy
 						List<Target> focusTargets = new List<Target>();
 						string[] preKills = new string[]
 						{   "鞭笞者特里高雷",
-							"梦魇毒蛇","安娜科德拉", "周卓","玛法里奥·怒风","古夫·符文图腾",
+							"梦魇毒蛇","安娜科德拉", "游学者周卓","玛法里奥·怒风","古夫·符文图腾",
 							"沃金","魔像师卡扎库斯","艾萨拉女王","恩佐斯","希尔瓦娜斯·风行者",
 							"伊莉斯·逐星",
 							"冰雪之王洛克霍拉","巴琳达·斯通赫尔斯","泰兰德·语风", "希奈丝特拉",
@@ -242,7 +243,7 @@ namespace HsMercenaryStrategy
 						List<Target> focusTargets = new List<Target>();
 						string[] preKills = new string[]
 						{
-							"黄金猿","鞭笞者特里高雷","玉珑","冰雪之王洛克霍拉", "凯恩·血蹄" ,
+							"黄金猿5","鞭笞者特里高雷","玉珑","冰雪之王洛克霍拉", "凯恩·血蹄" ,
 							"伊莉斯·逐星","巫妖王","穆克拉"
 						};
 						for (int i = 0; i < preKills.Length; i++)
@@ -268,7 +269,7 @@ namespace HsMercenaryStrategy
 						List<Target> focusTargets = new List<Target>();
 						string[] preKills = new string[]
 						{   "鞭笞者特里高雷",
-							"梦魇毒蛇","安娜科德拉", "周卓","玛法里奥·怒风",
+							"梦魇毒蛇","安娜科德拉", "游学者周卓","玛法里奥·怒风",
 							"沃金","魔像师卡扎库斯","艾萨拉女王","恩佐斯","希尔瓦娜斯·风行者",
 							"伊莉斯·逐星",
 							"冰雪之王洛克霍拉","巴琳达·斯通赫尔斯","泰兰德·语风", "希奈丝特拉",

@@ -18,6 +18,7 @@ namespace HsMercenaryStrategy
 		public int Health;
 		public int Speed;
 		public int DefHealth;
+		public int Attack;
 		public TAG_ROLE Role;
 		public bool Enable;
 		public List<Skill> Skills;
