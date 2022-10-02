@@ -30,7 +30,8 @@ namespace HsMercenaryStrategy
 			}
 
 			// 王冰冰 先上女王
-			if (StrategyUtils.Relevance_SnowKing(targets_opposite.Concat(targets_opposite_graveyrad).ToList<Target>()) >= 3)
+			if (StrategyUtils.Relevance_SnowKing(targets_opposite.Concat(targets_opposite_graveyrad).ToList<Target>()) >= 3 ||
+				StrategyUtils.Relevance_Shadow(targets_opposite.Concat(targets_opposite_graveyrad).ToList<Target>()) >= 3)
 			{
 				int 希尔瓦娜斯 = StrategyUtils.FindMercenaryIndexForName("希尔瓦娜斯·风行者", hand_mercenaries);
 				if (希尔瓦娜斯 != -1)
@@ -133,9 +134,11 @@ namespace HsMercenaryStrategy
 					else if (merc_iter.Name == "魔像师卡扎库斯")
 					{
 						// 纳迦探险
+						// 暗影队
 						// 坟场内魔像>5个 一直挠
 						// 整局都特殊
-						if (StrategyUtils.Relevance_NagaAdvanture(targets_opposite_all.Concat(targets_opposite_graveyrad).ToList<Target>()) >= 3)
+						if (StrategyUtils.Relevance_NagaAdvanture(targets_opposite_all.Concat(targets_opposite_graveyrad).ToList<Target>()) >= 3 ||
+							StrategyUtils.Relevance_Shadow(targets_opposite_all.Concat(targets_opposite_graveyrad).ToList<Target>()) >= 3)
 						{
 							if (turn < 3)
 							{
@@ -170,30 +173,6 @@ namespace HsMercenaryStrategy
 								});
 								continue;
 							}
-						}
-						// 暗影队
-						// 坟场内魔像>5个 一直挠
-						// 整局都特殊
-						else if (StrategyUtils.Relevance_Shadow(targets_opposite_all.Concat(targets_opposite_graveyrad).ToList<Target>()) >= 3)
-						{
-							if (turn < 3)
-							{
-								list.Add(new BattleTarget()
-								{
-									SkillId = StrategyUtils.FindSkillForName("构筑魔像", merc_iter)?.Id ?? -1,
-									SubSkillIndex = 2,
-									SkillName = "构筑魔像-2",
-								});
-							}
-							else
-							{
-								list.Add(new BattleTarget()
-								{
-									SkillId = StrategyUtils.FindSkillForName("暗影之爪", merc_iter)?.Id ?? -1,
-									SkillName = "暗影之爪",
-								});
-							}
-							continue;
 						}
 
 						// 通解
@@ -440,6 +419,18 @@ namespace HsMercenaryStrategy
 								});
 								continue;
 							}
+						}
+						// 暗影队
+						// 第二回合三技能
+						// 其余通解
+						else if (StrategyUtils.Relevance_Shadow(targets_opposite_all.Concat(targets_opposite_graveyrad).ToList<Target>()) >= 3)
+						{
+							list.Add(new BattleTarget()
+							{
+								SkillId = StrategyUtils.FindSkillForName("傲人训诫", merc_iter)?.Id ?? -1,
+								SkillName = "傲人训诫",
+							});
+							continue;
 						}
 
 						//通解

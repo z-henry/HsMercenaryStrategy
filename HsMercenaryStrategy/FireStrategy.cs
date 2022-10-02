@@ -84,8 +84,8 @@ namespace HsMercenaryStrategy
 						focusTargets.Add(StrategyUtils.FindMaxHealthTarget(targets_opposite_valid));
 						Target common_target = StrategyUtils.GetTarget(focusTargets);
 
-						if (null != StrategyUtils.FindMercenaryForName("赤精", targets_friendly_all) && 
-							null != StrategyUtils.FindMercenaryForName("巴琳达·斯通赫尔斯", targets_friendly_all) && 
+						if (null != StrategyUtils.FindMercenaryForName("赤精", targets_friendly_all) &&
+							null != StrategyUtils.FindMercenaryForName("巴琳达·斯通赫尔斯", targets_friendly_all) &&
 							null != StrategyUtils.FindMercenaryForName("安东尼达斯", targets_friendly_all))
 						{
 							list.Add(new BattleTarget()
@@ -173,6 +173,8 @@ namespace HsMercenaryStrategy
 
 						list.Add(new BattleTarget()
 						{
+							TargetId = common_target?.Id ?? -1,
+							TargetName = common_target?.Name ?? "",
 							SkillId = StrategyUtils.FindSkillForName("活体荆棘", merc_iter)?.Id ?? -1,
 							SkillName = "活体荆棘",
 						});
@@ -187,10 +189,57 @@ namespace HsMercenaryStrategy
 
 						list.Add(new BattleTarget()
 						{
+							TargetId = common_target?.Id ?? -1,
+							TargetName = common_target?.Name ?? "",
 							SkillId = StrategyUtils.FindSkillForName("闪电箭", merc_iter)?.Id ?? -1,
 							SkillName = "闪电箭",
 						});
 					}
+					else if (merc_iter.Name == "魔像师卡扎库斯")
+					{
+						list.Add(new BattleTarget()
+						{
+							SkillId = StrategyUtils.FindSkillForName("构筑魔像", merc_iter)?.Id ?? -1,
+							SubSkillIndex = 0,
+							SkillName = "构筑魔像-0",
+						});
+					}
+					else if (merc_iter.Name == "瓦莉拉·萨古纳尔")
+					{
+						List<Target> focusTargets = new List<Target>();
+						focusTargets.Add(StrategyUtils.FindMaxHealthTarget(targets_opposite_valid.FindAll((Target t) => t.Role == TAG_ROLE.CASTER)));
+						focusTargets.Add(StrategyUtils.FindMaxHealthTarget(targets_opposite_valid.FindAll((Target t) => t.Role != TAG_ROLE.NEUTRAL && t.Role != TAG_ROLE.INVALID)));
+						focusTargets.Add(StrategyUtils.FindMaxHealthTarget(targets_opposite_valid));
+						Target common_target = StrategyUtils.GetTarget(focusTargets);
+
+						list.Add(new BattleTarget()
+						{
+							SkillId = StrategyUtils.FindSkillForName("刀扇", merc_iter)?.Id ?? -1,
+							SkillName = "刀扇",
+						});
+						list.Add(new BattleTarget()
+						{
+							SkillId = StrategyUtils.FindSkillForName("影袭", merc_iter)?.Id ?? -1,
+							SkillName = "影袭",
+						});
+					}
+
+					else if (merc_iter.Name.IndexOf("大型魔像") == 0 ||
+						merc_iter.Name.IndexOf("超级魔像") == 0 ||
+						merc_iter.Name.IndexOf("小型魔像") == 0)
+					{
+						List<Target> focusTargets = new List<Target>();
+						focusTargets.Add(StrategyUtils.FindMinHealthTarget(targets_opposite_valid));
+						Target common_target = StrategyUtils.GetTarget(focusTargets);
+						list.Add(new BattleTarget()
+						{
+							TargetId = common_target?.Id ?? -1,
+							TargetName = common_target?.Name ?? "",
+							SkillId = StrategyUtils.FindSkillForName("攻击", merc_iter)?.Id ?? -1,
+							SkillName = "攻击",
+						});
+					}
+
 				}
 			}
 			catch (Exception ex)
