@@ -102,6 +102,15 @@ namespace HsMercenaryStrategy
 			}
 			return null;
 		}
+		public static TAG_ROLE restrain_TAG_ROLE(TAG_ROLE attack)
+		{
+			if (attack == TAG_ROLE.CASTER)
+				return TAG_ROLE.TANK;
+			else if (attack == TAG_ROLE.TANK)
+				return TAG_ROLE.FIGHTER;
+			else 
+				return TAG_ROLE.CASTER;
+		}
 
 		public static int Relevance_Shadow(List<Target> targetEntities)
 		{

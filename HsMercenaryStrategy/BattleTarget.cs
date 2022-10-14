@@ -18,6 +18,7 @@ namespace HsMercenaryStrategy
 		public string SkillName = "";
 		public TARGETTYPE TargetType = TARGETTYPE.UNSPECIFIED;
 		public int SubSkillIndex = -1;
+		public string SubSkillName = "";
 		public string MercName = "";
 		public bool NeedActive = true;
 
