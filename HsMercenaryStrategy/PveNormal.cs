@@ -1,13 +1,17 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
 
 namespace HsMercenaryStrategy
 {
-	
-	public class PveNormal : IStrategy
-	{
-		public static string StrategyName = "PVE策略";
-		public (int hand_index, int play_index) GetEnterOrder(List<Target> hand_mercenaries, List<Target> play_mercenaries, Dictionary<HsMercenaryStrategy.TAG_ROLE, int> dictOppositeRoleCount,
+    public class PveNormal : IStrategy
+    {
+        public static string StrategyName = "PVE策略";
+		public (int hand_index, int play_index) GetEnterOrder(
+			List<Target> hand_mercenaries, List<Target> play_mercenaries,
+			Dictionary<HsMercenaryStrategy.TAG_ROLE, int> dictOppositeRoleCount,
 			List<Target> targets_opposite, List<Target> targets_opposite_graveyrad)
 		{
 			int 鞭笞者特里高雷 = StrategyUtils.FindMercenaryIndexForName("鞭笞者特里高雷", play_mercenaries);
@@ -18,12 +22,12 @@ namespace HsMercenaryStrategy
 			return (0, play_mercenaries.Count);
 		}
 		public List<BattleTarget> GetBattleTargets(int turn, List<Target> targets_opposite_all, List<Target> targets_friendly_all, List<Target> targets_opposite_graveyrad)
-		{
+        {
 			List<BattleTarget> list = new List<BattleTarget>();
 			var targets_opposite_valid = targets_opposite_all.FindAll((Target t) => t.Enable == true);
 			var targets_friendly = targets_friendly_all.FindAll((Target t) => t.Enable == true);
 			try
-			{
+            {
 				foreach (var merc_iter in targets_friendly_all)
 				{
 					if (merc_iter.Name == "安东尼达斯")
@@ -39,7 +43,7 @@ namespace HsMercenaryStrategy
 						}
 						//打红色
 						focusTargets.Add(StrategyUtils.FindMaxHealthTarget(
-							targets_opposite_valid.FindAll((Target t) => t.Role == TAG_ROLE.TANK)));
+							targets_opposite_valid.FindAll((Target t) => t.Role == TAG_ROLE.CASTER)));
 						//打佣兵
 						focusTargets.Add(StrategyUtils.FindMaxHealthTarget(
 							targets_opposite_valid.FindAll((Target t) => t.Role != TAG_ROLE.NEUTRAL && t.Role != TAG_ROLE.INVALID)));
@@ -141,7 +145,7 @@ namespace HsMercenaryStrategy
 						&& null == StrategyUtils.FindMercenaryForName("安东尼达斯", targets_friendly_all)
 						&& null != StrategyUtils.FindMercenaryForName("迦顿男爵", targets_friendly_all)
 						|| merc_iter.Health < 40)
-						{
+                        {
 							list.Add(new BattleTarget()
 							{
 								TargetId = common_target?.Id ?? -1,
@@ -151,7 +155,7 @@ namespace HsMercenaryStrategy
 							});
 						}
 						else
-						{
+                        {
 							list.Add(new BattleTarget()
 							{
 								SkillId = StrategyUtils.FindSkillForName("死吧，虫子", merc_iter)?.Id ?? -1,
@@ -163,7 +167,7 @@ namespace HsMercenaryStrategy
 					{
 						List<Target> focusTargets = new List<Target>();
 						string[] preKills = new string[]
-						{
+						{   
 							"触手恐吓者","奥秘吞噬者","龙人打击者","军情七处特工","夜魇骑士",
 						};
 						for (int i = 0; i < preKills.Length; i++)
@@ -249,6 +253,12 @@ namespace HsMercenaryStrategy
 						string[] preKills = new string[]
 						{    
 							//特殊关卡
+							//Boss关
+							"猜忌的化身","颓丧的化身","恐惧的化身","索瑞森大帝","甜品货车","达基萨斯将军",
+							"雷德·黑手","拉佐格尔",
+							//小怪
+							"卡德加","触手恐吓者","奥秘吞噬者","龙人打击者",
+							"雷矛特种兵","雷矛狂战士","雷矛羊骑兵","始祖龟预言者","穴居人元素师",
 						};
 						for (int i = 0; i < preKills.Length; i++)
 						{
@@ -258,7 +268,7 @@ namespace HsMercenaryStrategy
 						focusTargets.Add(StrategyUtils.FindMinHealthTarget(
 							targets_opposite_valid.FindAll((Target t) => t.Role == TAG_ROLE.FIGHTER)));
 						focusTargets.Add(StrategyUtils.FindMinHealthTarget(
-							targets_opposite_valid.FindAll((Target t) => t.Role == TAG_ROLE.CASTER)));
+							targets_opposite_valid.FindAll((Target t) => t.Role == TAG_ROLE.TANK)));
 						Target common_target = StrategyUtils.GetTarget(focusTargets);
 						list.Add(new BattleTarget()
 						{
@@ -274,6 +284,11 @@ namespace HsMercenaryStrategy
 						string[] preKills = new string[]
 						{  
 							//特殊关卡
+							//Boss关
+							"猜忌的化身","颓丧的化身","恐惧的化身","索瑞森大帝","甜品货车","达基萨斯将军",
+							//小怪
+							"卡德加","触手恐吓者","奥秘吞噬者","龙人打击者",
+							"雷矛特种兵","雷矛狂战士","雷矛羊骑兵","始祖龟预言者","穴居人元素师",
 						};
 						for (int i = 0; i < preKills.Length; i++)
 						{
@@ -283,7 +298,7 @@ namespace HsMercenaryStrategy
 						focusTargets.Add(StrategyUtils.FindMinHealthTarget(
 							targets_opposite_valid.FindAll((Target t) => t.Role == TAG_ROLE.TANK)));
 						focusTargets.Add(StrategyUtils.FindMinHealthTarget(
-							targets_opposite_valid.FindAll((Target t) => t.Role == TAG_ROLE.CASTER)));
+							targets_opposite_valid.FindAll((Target t) => t.Role == TAG_ROLE.FIGHTER)));
 						//打佣兵
 						focusTargets.Add(StrategyUtils.FindMinHealthTarget(
 							targets_opposite_valid.FindAll((Target t) => t.Role != TAG_ROLE.NEUTRAL && t.Role != TAG_ROLE.INVALID)));
@@ -298,13 +313,18 @@ namespace HsMercenaryStrategy
 							SkillName = "活体荆棘",
 						});
 					}
-					else if (merc_iter.Name == "布鲁坎")
+					else if (merc_iter.Name == "奈姆希·灵沼")
 					{
 						List<Target> focusTargets = new List<Target>();
 						string[] preKills = new string[]
 						{  
 							//特殊关卡
-							"卡德加"
+							//Boss关
+							"猜忌的化身","颓丧的化身","恐惧的化身","索瑞森大帝","甜品货车","达基萨斯将军",
+                            "雷德·黑手","拉佐格尔",
+							//小怪
+							"卡德加","触手恐吓者","奥秘吞噬者","龙人打击者",
+							"雷矛特种兵","雷矛狂战士","雷矛羊骑兵","始祖龟预言者","穴居人元素师",
 						};
 						for (int i = 0; i < preKills.Length; i++)
 						{
@@ -314,7 +334,43 @@ namespace HsMercenaryStrategy
 						focusTargets.Add(StrategyUtils.FindMinHealthTarget(
 							targets_opposite_valid.FindAll((Target t) => t.Role == TAG_ROLE.TANK)));
 						focusTargets.Add(StrategyUtils.FindMinHealthTarget(
-							targets_opposite_valid.FindAll((Target t) => t.Role == TAG_ROLE.CASTER)));
+							targets_opposite_valid.FindAll((Target t) => t.Role == TAG_ROLE.FIGHTER)));
+						//打佣兵
+						focusTargets.Add(StrategyUtils.FindMinHealthTarget(
+							targets_opposite_valid.FindAll((Target t) => t.Role != TAG_ROLE.NEUTRAL && t.Role != TAG_ROLE.INVALID)));
+
+						Target common_target = StrategyUtils.GetTarget(focusTargets);
+
+						list.Add(new BattleTarget()
+						{
+							TargetId = common_target?.Id ?? -1,
+							TargetName = common_target?.Name ?? "",
+							SkillId = StrategyUtils.FindSkillForName("沼沼重击", merc_iter)?.Id ?? -1,
+							SkillName = "沼沼重击",
+						});
+					}
+					else if (merc_iter.Name == "布鲁坎")
+					{
+						List<Target> focusTargets = new List<Target>();
+						string[] preKills = new string[]
+						{  
+							//特殊关卡
+							//Boss关
+							"猜忌的化身","颓丧的化身","恐惧的化身","索瑞森大帝","甜品货车","达基萨斯将军",
+                            "雷德·黑手","拉佐格尔",
+							//小怪
+							"卡德加","触手恐吓者","奥秘吞噬者","龙人打击者",
+							"雷矛特种兵","雷矛狂战士","雷矛羊骑兵","始祖龟预言者","穴居人元素师",
+						};
+						for (int i = 0; i < preKills.Length; i++)
+						{
+							focusTargets.Add(StrategyUtils.FindSpecNameTarget(preKills[i], targets_opposite_all));
+						}
+						//打红色
+						focusTargets.Add(StrategyUtils.FindMinHealthTarget(
+							targets_opposite_valid.FindAll((Target t) => t.Role == TAG_ROLE.TANK)));
+						focusTargets.Add(StrategyUtils.FindMinHealthTarget(
+							targets_opposite_valid.FindAll((Target t) => t.Role == TAG_ROLE.FIGHTER)));
 						//打佣兵
 						focusTargets.Add(StrategyUtils.FindMinHealthTarget(
 							targets_opposite_valid.FindAll((Target t) => t.Role != TAG_ROLE.NEUTRAL && t.Role != TAG_ROLE.INVALID)));
@@ -348,6 +404,12 @@ namespace HsMercenaryStrategy
 						string[] preKills = new string[]
 						{  
 							//特殊关卡
+							//Boss关
+							"猜忌的化身","颓丧的化身","恐惧的化身","索瑞森大帝","甜品货车","达基萨斯将军",
+                            "雷德·黑手","拉佐格尔",
+							//小怪
+							"卡德加","触手恐吓者","奥秘吞噬者","龙人打击者",
+							"雷矛特种兵","雷矛狂战士","雷矛羊骑兵","始祖龟预言者","穴居人元素师",
 						};
 						for (int i = 0; i < preKills.Length; i++)
 						{
@@ -441,13 +503,13 @@ namespace HsMercenaryStrategy
 					}
 					else if (merc_iter.Name == "魔像师卡扎库斯")
 					{
-						if (merc_iter.Health <= 30)
+						if(merc_iter.Health <= 30)
 							list.Add(new BattleTarget()
 							{
 								SkillId = StrategyUtils.FindSkillForName("暗影之爪", merc_iter)?.Id ?? -1,
 								SkillName = "暗影之爪",
 							});
-						else
+						else 
 							list.Add(new BattleTarget()
 							{
 								SkillId = StrategyUtils.FindSkillForName("构筑魔像", merc_iter)?.Id ?? -1,
@@ -459,7 +521,7 @@ namespace HsMercenaryStrategy
 					{
 						List<Target> focusTargets = new List<Target>();
 						string[] preKills = new string[]
-						{
+						{   
 							"夜魇骑士"
 						};
 						for (int i = 0; i < preKills.Length; i++)
@@ -474,7 +536,7 @@ namespace HsMercenaryStrategy
 							targets_opposite_valid.FindAll((Target t) => t.Role != TAG_ROLE.NEUTRAL && t.Role != TAG_ROLE.INVALID)));
 
 						Target common_target = StrategyUtils.GetTarget(focusTargets);
-						if (null != StrategyUtils.FindMercenaryForName("重拳先生", targets_friendly_all))
+						if(null != StrategyUtils.FindMercenaryForName("重拳先生", targets_friendly_all))
 							list.Add(new BattleTarget()
 							{
 								SkillId = StrategyUtils.FindSkillForName("眼魔船长", merc_iter)?.Id ?? -1,
@@ -592,7 +654,7 @@ namespace HsMercenaryStrategy
 
 					}
 					else
-					{
+                    {
 						List<Target> focusTargets = new List<Target>();
 
 						focusTargets.Add(StrategyUtils.FindMaxHealthTarget(
@@ -606,7 +668,7 @@ namespace HsMercenaryStrategy
 							SkillName = "佣兵的1技能",
 						});
 					}
-
+					
 				}
 			}
 			catch (Exception ex)
@@ -620,7 +682,6 @@ namespace HsMercenaryStrategy
 			}
 			return list;
 		}
-
 		public string Name()
 		{
 			return PveNormal.StrategyName;

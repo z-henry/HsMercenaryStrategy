@@ -49,7 +49,6 @@
     <Compile Include="PvpElderGods.cs" />
     <Compile Include="PvpShadowTeam.cs" />
     <Compile Include="Target.cs" />
-    <Compile Include="Skill.cs" />
     <Compile Include="StrategyUtils.cs" />
     <Compile Include="BattleTarget.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
