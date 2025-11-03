@@ -1,23 +1,14 @@
 ﻿using System;
 using System.Collections.Generic;
+using Mercenary.Strategy;
 
 namespace HsMercenaryStrategy
 {
 	
-	public class PvpArcaneDragon : IStrategy
+	public class PvpArcaneDragon : DefaultStrategyPVP
 	{
 
-		public (int hand_index, int play_index) GetEnterOrder(List<Target> hand_mercenaries, List<Target> play_mercenaries, Dictionary<HsMercenaryStrategy.TAG_ROLE, int> dictOppositeRoleCount,
-			List<Target> targets_opposite, List<Target> targets_opposite_graveyrad)
-		{
-			int 鞭笞者特里高雷 = StrategyUtils.FindMercenaryIndexForName("鞭笞者特里高雷", play_mercenaries);
-			if (鞭笞者特里高雷 == 0)
-				return (0, 鞭笞者特里高雷);
-			else if (鞭笞者特里高雷 > 0)
-				return (0, 鞭笞者特里高雷 + 1);
-			return (0, play_mercenaries.Count);
-		}
-		public List<BattleTarget> GetBattleTargets(int turn, List<Target> targets_opposite_all, List<Target> targets_friendly_all, List<Target> targets_opposite_graveyrad)
+		override public List<BattleTarget> GetBattleTargets(int turn, List<Target> targets_opposite_all, List<Target> targets_friendly_all, List<Target> targets_opposite_graveyrad)
 		{
 
 			List<BattleTarget> list = new List<BattleTarget>();
@@ -87,8 +78,8 @@ namespace HsMercenaryStrategy
 						{
 							focusTargets.Add(StrategyUtils.FindSpecNameTarget(preKills[i], targets_opposite_valid));
 						}
-						focusTargets.Add(StrategyUtils.FindMinHealthTarget(targets_opposite_valid.FindAll((Target t) => t.Role == TAG_ROLE.TANK)));
-						focusTargets.Add(StrategyUtils.FindMinHealthTarget(targets_opposite_valid.FindAll((Target t) => t.Role != TAG_ROLE.NEUTRAL && t.Role != TAG_ROLE.INVALID)));
+						focusTargets.Add(StrategyUtils.FindMinHealthTarget(targets_opposite_valid.FindAll((Target t) => t.Role == MY_TAG_ROLE.TANK)));
+						focusTargets.Add(StrategyUtils.FindMinHealthTarget(targets_opposite_valid.FindAll((Target t) => t.Role != MY_TAG_ROLE.NEUTRAL && t.Role != MY_TAG_ROLE.INVALID)));
 						focusTargets.Add(StrategyUtils.FindMinHealthTarget(targets_opposite_valid));
 						Target common_target = StrategyUtils.GetTarget(focusTargets);
 						list.Add(new BattleTarget()
@@ -113,8 +104,8 @@ namespace HsMercenaryStrategy
 						{
 							focusTargets.Add(StrategyUtils.FindSpecNameTarget(preKills[i], targets_opposite_valid));
 						}
-						focusTargets.Add(StrategyUtils.FindMinHealthTarget(targets_opposite_valid.FindAll((Target t) => t.Role == TAG_ROLE.TANK)));
-						focusTargets.Add(StrategyUtils.FindMinHealthTarget(targets_opposite_valid.FindAll((Target t) => t.Role != TAG_ROLE.NEUTRAL && t.Role != TAG_ROLE.INVALID)));
+						focusTargets.Add(StrategyUtils.FindMinHealthTarget(targets_opposite_valid.FindAll((Target t) => t.Role == MY_TAG_ROLE.TANK)));
+						focusTargets.Add(StrategyUtils.FindMinHealthTarget(targets_opposite_valid.FindAll((Target t) => t.Role != MY_TAG_ROLE.NEUTRAL && t.Role != MY_TAG_ROLE.INVALID)));
 						focusTargets.Add(StrategyUtils.FindMinHealthTarget(targets_opposite_valid));
 						Target common_target = StrategyUtils.GetTarget(focusTargets);
 
@@ -142,10 +133,10 @@ namespace HsMercenaryStrategy
 
 						//打绿色
 						focusTargets.Add(StrategyUtils.FindMinHealthTarget(
-							targets_opposite_valid.FindAll((Target t) => t.Role == TAG_ROLE.CASTER)));
+							targets_opposite_valid.FindAll((Target t) => t.Role == MY_TAG_ROLE.CASTER)));
 						//打佣兵
 						focusTargets.Add(StrategyUtils.FindMinHealthTarget(
-							targets_opposite_valid.FindAll((Target t) => t.Role != TAG_ROLE.NEUTRAL && t.Role != TAG_ROLE.INVALID)));
+							targets_opposite_valid.FindAll((Target t) => t.Role != MY_TAG_ROLE.NEUTRAL && t.Role != MY_TAG_ROLE.INVALID)));
 
 						Target common_target = StrategyUtils.GetTarget(focusTargets);
 
@@ -250,7 +241,7 @@ namespace HsMercenaryStrategy
 						{
 							focusTargets.Add(StrategyUtils.FindSpecNameTarget(preKills[i], targets_opposite_valid));
 						}
-						focusTargets.Add(StrategyUtils.FindMinHealthTarget(targets_opposite_valid, TAG_ROLE.TANK));
+						focusTargets.Add(StrategyUtils.FindMinHealthTarget(targets_opposite_valid, MY_TAG_ROLE.TANK));
 						Target common_target = StrategyUtils.GetTarget(focusTargets);
 						list.Add(new BattleTarget()
 						{
@@ -317,12 +308,9 @@ namespace HsMercenaryStrategy
 		}
 
 
-		public string Name()
+		override public string Name
 		{
-			return PvpArcaneDragon.StrategyName;
+			get { return "奥术龙"; }
 		}
-
-		
-		public static string StrategyName = "奥术龙";
 	}
 }

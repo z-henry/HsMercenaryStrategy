@@ -22,5 +22,5 @@ namespace HsMercenaryStrategy
 			swLogFile.Close();
 			swLogFile.Dispose();
 		}
-			}
+	}
 }

@@ -1,22 +1,21 @@
-﻿using System;
+﻿using Mercenary.Strategy;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 
 namespace HsMercenaryStrategy
 {
-	
-	public class PvpShadowTeam : IStrategy
+	public class PvpShadowTeam : DefaultStrategyPVP
 	{
-
-		public (int hand_index, int play_index) GetEnterOrder(List<Target> hand_mercenaries, List<Target> play_mercenaries, Dictionary<HsMercenaryStrategy.TAG_ROLE, int> dictOppositeRoleCount,
+		public override (int hand_index, int play_index) GetEnterOrder(List<Target> hand_mercenaries, List<Target> play_mercenaries, Dictionary<MY_TAG_ROLE, int> dictOppositeRoleCount,
 			List<Target> targets_opposite, List<Target> targets_opposite_graveyrad)
 		{
 			//古神队变阵
 			//蛇龙周
 			// 3绿
-			if ((dictOppositeRoleCount[TAG_ROLE.TANK] == 1 && dictOppositeRoleCount[TAG_ROLE.FIGHTER] == 1 && dictOppositeRoleCount[TAG_ROLE.CASTER] == 4) ||
-// 				(dictOppositeRoleCount[TAG_ROLE.TANK] == 2 && dictOppositeRoleCount[TAG_ROLE.FIGHTER] == 1 && dictOppositeRoleCount[TAG_ROLE.CASTER] == 3) ||
-				dictOppositeRoleCount[TAG_ROLE.FIGHTER] >= 3)
+			if ((dictOppositeRoleCount[MY_TAG_ROLE.TANK] == 1 && dictOppositeRoleCount[MY_TAG_ROLE.FIGHTER] == 1 && dictOppositeRoleCount[MY_TAG_ROLE.CASTER] == 4) ||
+				// 				(dictOppositeRoleCount[TAG_ROLE.TANK] == 2 && dictOppositeRoleCount[TAG_ROLE.FIGHTER] == 1 && dictOppositeRoleCount[TAG_ROLE.CASTER] == 3) ||
+				dictOppositeRoleCount[MY_TAG_ROLE.FIGHTER] >= 3)
 			{
 				int 亚煞极 = StrategyUtils.FindMercenaryIndexForName("亚煞极", hand_mercenaries);
 				if (亚煞极 != -1)
@@ -48,7 +47,8 @@ namespace HsMercenaryStrategy
 
 			return (0, play_mercenaries.Count);
 		}
-		public List<BattleTarget> GetBattleTargets(int turn, List<Target> targets_opposite_all, List<Target> targets_friendly_all, List<Target> targets_opposite_graveyrad)
+
+		public override List<BattleTarget> GetBattleTargets(int turn, List<Target> targets_opposite_all, List<Target> targets_friendly_all, List<Target> targets_opposite_graveyrad)
 		{
 			List<BattleTarget> list = new List<BattleTarget>();
 			var targets_opposite_valid = targets_opposite_all.FindAll((Target t) => t.Enable == true);
@@ -56,7 +56,7 @@ namespace HsMercenaryStrategy
 
 			try
 			{
-				foreach(var merc_iter in targets_friendly_all)
+				foreach (var merc_iter in targets_friendly_all)
 				{
 					if (merc_iter.Name == "亚煞极")
 					{
@@ -95,13 +95,12 @@ namespace HsMercenaryStrategy
 								"沃金","亚煞极","艾萨拉女王","魔像师卡扎库斯","恩佐斯",
 								"玉珑","周卓",
 								"冰雪之王洛克霍拉",
-
 							};
 							for (int i = 0; i < preKills.Length; i++)
 							{
 								focusTargets.Add(StrategyUtils.FindSpecNameTarget(preKills[i], targets_opposite_all));
 							}
-							focusTargets.Add(StrategyUtils.FindMinHealthTarget(targets_opposite_valid, TAG_ROLE.FIGHTER));
+							focusTargets.Add(StrategyUtils.FindMinHealthTarget(targets_opposite_valid, MY_TAG_ROLE.FIGHTER));
 							Target common_target = StrategyUtils.GetTarget(focusTargets);
 							list.Add(new BattleTarget()
 							{
@@ -129,7 +128,6 @@ namespace HsMercenaryStrategy
 								SkillName = "亚煞极之力",
 							});
 						}
-
 					}
 					else if (merc_iter.Name == "魔像师卡扎库斯")
 					{
@@ -251,7 +249,6 @@ namespace HsMercenaryStrategy
 								SkillName = "暗影之爪",
 							});
 						}
-
 					}
 					else if (merc_iter.Name == "沃金")
 					{
@@ -317,7 +314,6 @@ namespace HsMercenaryStrategy
 							}
 						}
 
-
 						//通解
 						List<Target> focusTargets = new List<Target>();
 						string[] preKills = new string[]
@@ -329,8 +325,8 @@ namespace HsMercenaryStrategy
 						{
 							focusTargets.Add(StrategyUtils.FindSpecNameTarget(preKills[i], targets_opposite_valid));
 						}
-						focusTargets.Add(StrategyUtils.FindMinHealthTarget(targets_opposite_valid.FindAll((Target t) => t.Role == TAG_ROLE.TANK)));
-						focusTargets.Add(StrategyUtils.FindMinHealthTarget(targets_opposite_valid.FindAll((Target t) => t.Role != TAG_ROLE.NEUTRAL && t.Role != TAG_ROLE.INVALID)));
+						focusTargets.Add(StrategyUtils.FindMinHealthTarget(targets_opposite_valid.FindAll((Target t) => t.Role == MY_TAG_ROLE.TANK)));
+						focusTargets.Add(StrategyUtils.FindMinHealthTarget(targets_opposite_valid.FindAll((Target t) => t.Role != MY_TAG_ROLE.NEUTRAL && t.Role != MY_TAG_ROLE.INVALID)));
 						focusTargets.Add(StrategyUtils.FindMinHealthTarget(targets_opposite_valid));
 						Target common_target = StrategyUtils.GetTarget(focusTargets);
 						list.Add(new BattleTarget()
@@ -363,8 +359,8 @@ namespace HsMercenaryStrategy
 						{
 							focusTargets.Add(StrategyUtils.FindSpecNameTarget(preKills[i], targets_opposite_valid));
 						}
-						focusTargets.Add(StrategyUtils.FindMinHealthTarget(targets_opposite_valid.FindAll((Target t) => t.Role == TAG_ROLE.CASTER)));
-						focusTargets.Add(StrategyUtils.FindMinHealthTarget(targets_opposite_valid.FindAll((Target t) => t.Role != TAG_ROLE.NEUTRAL && t.Role != TAG_ROLE.INVALID)));
+						focusTargets.Add(StrategyUtils.FindMinHealthTarget(targets_opposite_valid.FindAll((Target t) => t.Role == MY_TAG_ROLE.CASTER)));
+						focusTargets.Add(StrategyUtils.FindMinHealthTarget(targets_opposite_valid.FindAll((Target t) => t.Role != MY_TAG_ROLE.NEUTRAL && t.Role != MY_TAG_ROLE.INVALID)));
 						focusTargets.Add(StrategyUtils.FindMinHealthTarget(targets_opposite_valid));
 						Target common_target = StrategyUtils.GetTarget(focusTargets);
 
@@ -383,7 +379,6 @@ namespace HsMercenaryStrategy
 							SkillId = StrategyUtils.FindSkillForName("女妖之箭", merc_iter)?.Id ?? -1,
 							SkillName = "女妖之箭",
 						});
-
 					}
 					else if (merc_iter.Name == "艾萨拉女王")
 					{
@@ -443,8 +438,8 @@ namespace HsMercenaryStrategy
 						{
 							focusTargets.Add(StrategyUtils.FindSpecNameTarget(preKills[i], targets_opposite_valid));
 						}
-						focusTargets.Add(StrategyUtils.FindMinHealthTarget(targets_opposite_valid.FindAll((Target t) => t.Role == TAG_ROLE.TANK)));
-						focusTargets.Add(StrategyUtils.FindMinHealthTarget(targets_opposite_valid.FindAll((Target t) => t.Role != TAG_ROLE.NEUTRAL && t.Role != TAG_ROLE.INVALID)));
+						focusTargets.Add(StrategyUtils.FindMinHealthTarget(targets_opposite_valid.FindAll((Target t) => t.Role == MY_TAG_ROLE.TANK)));
+						focusTargets.Add(StrategyUtils.FindMinHealthTarget(targets_opposite_valid.FindAll((Target t) => t.Role != MY_TAG_ROLE.NEUTRAL && t.Role != MY_TAG_ROLE.INVALID)));
 						Target common_target = StrategyUtils.GetTarget(focusTargets);
 
 						if (null != StrategyUtils.FindMercenaryForName("沃金", targets_friendly_all))
@@ -459,7 +454,6 @@ namespace HsMercenaryStrategy
 								SkillId = StrategyUtils.FindSkillForName("傲人训诫", merc_iter)?.Id ?? -1,
 								SkillName = "傲人训诫",
 							});
-
 						}
 						else if (common_target == null)
 						{
@@ -478,11 +472,9 @@ namespace HsMercenaryStrategy
 							SkillId = StrategyUtils.FindSkillForName("变换之潮", merc_iter)?.Id ?? -1,
 							SkillName = "变换之潮",
 						});
-
 					}
 					else if (merc_iter.Name == "巫妖王")
 					{
-
 						List<Target> focusTargets = new List<Target>();
 						string[] preKills = new string[]
 						{
@@ -492,7 +484,7 @@ namespace HsMercenaryStrategy
 						{
 							focusTargets.Add(StrategyUtils.FindSpecNameTarget(preKills[i], targets_opposite_valid));
 						}
-						focusTargets.Add(StrategyUtils.FindMinHealthTarget(targets_opposite_valid.FindAll((Target t) => t.Role == TAG_ROLE.FIGHTER)));
+						focusTargets.Add(StrategyUtils.FindMinHealthTarget(targets_opposite_valid.FindAll((Target t) => t.Role == MY_TAG_ROLE.FIGHTER)));
 						focusTargets.Add(StrategyUtils.FindMinHealthTarget(targets_opposite_valid));
 						Target common_target = StrategyUtils.GetTarget(focusTargets);
 						list.Add(new BattleTarget()
@@ -502,7 +494,6 @@ namespace HsMercenaryStrategy
 							SkillId = StrategyUtils.FindSkillForName("凋零缠绕", merc_iter)?.Id ?? -1,
 							SkillName = "凋零缠绕",
 						});
-
 					}
 					else if (merc_iter.Name.IndexOf("大型魔像") == 0 ||
 						merc_iter.Name.IndexOf("超级魔像") == 0 ||
@@ -555,13 +546,9 @@ namespace HsMercenaryStrategy
 			return list;
 		}
 
-
-		public string Name()
+		public override string Name
 		{
-			return PvpShadowTeam.StrategyName;
+			get { return "暗影队"; }
 		}
-
-		
-		public static string StrategyName = "暗影队";
 	}
 }

@@ -31,6 +31,9 @@
     <WarningLevel>4</WarningLevel>
   </PropertyGroup>
   <ItemGroup>
+    <Reference Include="Mercenary">
+      <HintPath>..\..\hs-plugin\Mercenary.dll</HintPath>
+    </Reference>
     <Reference Include="System" />
     <Reference Include="System.Core" />
     <Reference Include="System.Xml.Linq" />
@@ -41,16 +44,13 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="IStrategy.cs" />
-    <Compile Include="PveNormal.cs" />
+    <Compile Include="PluginInfo.cs" />
     <Compile Include="Out.cs" />
+    <Compile Include="PveNormal.cs" />
     <Compile Include="PvpArcaneDragon.cs" />
     <Compile Include="PvpArcNatural.cs" />
     <Compile Include="PvpElderGods.cs" />
     <Compile Include="PvpShadowTeam.cs" />
-    <Compile Include="Target.cs" />
-    <Compile Include="StrategyUtils.cs" />
-    <Compile Include="BattleTarget.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />

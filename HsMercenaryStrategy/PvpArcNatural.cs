@@ -1,13 +1,12 @@
-﻿using System;
+﻿using Mercenary.Strategy;
+using System;
 using System.Collections.Generic;
-using System.Linq;
 
 namespace HsMercenaryStrategy
 {
-
-	public class PvpArcNatural : IStrategy
+	public class PvpArcNatural : DefaultStrategyPVP
 	{
-		public (int hand_index, int play_index) GetEnterOrder(List<Target> hand_mercenaries, List<Target> play_mercenaries, Dictionary<HsMercenaryStrategy.TAG_ROLE, int> dictOppositeRoleCount,
+		public override (int hand_index, int play_index) GetEnterOrder(List<Target> hand_mercenaries, List<Target> play_mercenaries, Dictionary<MY_TAG_ROLE, int> dictOppositeRoleCount,
 			List<Target> targets_opposite, List<Target> targets_opposite_graveyrad)
 		{
 			int 麦迪文 = StrategyUtils.FindMercenaryIndexForName("麦迪文", hand_mercenaries);
@@ -33,7 +32,8 @@ namespace HsMercenaryStrategy
 				return (泰兰德_语风, play_mercenaries.Count);
 			return (0, play_mercenaries.Count);
 		}
-		public List<BattleTarget> GetBattleTargets(int turn, List<Target> targets_opposite_all, List<Target> targets_friendly_all, List<Target> targets_opposite_graveyrad)
+
+		public override List<BattleTarget> GetBattleTargets(int turn, List<Target> targets_opposite_all, List<Target> targets_friendly_all, List<Target> targets_opposite_graveyrad)
 		{
 			List<BattleTarget> list = new List<BattleTarget>();
 			var targets_opposite_valid = targets_opposite_all.FindAll((Target t) => t.Enable == true);
@@ -61,10 +61,10 @@ namespace HsMercenaryStrategy
 						}
 						//打红色
 						focusTargets.Add(StrategyUtils.FindMinHealthTarget(
-							targets_opposite_valid.FindAll((Target t) => t.Role == TAG_ROLE.TANK)));
+							targets_opposite_valid.FindAll((Target t) => t.Role == MY_TAG_ROLE.TANK)));
 						//打佣兵
 						focusTargets.Add(StrategyUtils.FindMinHealthTarget(
-							targets_opposite_valid.FindAll((Target t) => t.Role != TAG_ROLE.NEUTRAL && t.Role != TAG_ROLE.INVALID)));
+							targets_opposite_valid.FindAll((Target t) => t.Role != MY_TAG_ROLE.NEUTRAL && t.Role != MY_TAG_ROLE.INVALID)));
 						Target common_target = StrategyUtils.GetTarget(focusTargets);
 
 						list.Add(new BattleTarget()
@@ -96,10 +96,10 @@ namespace HsMercenaryStrategy
 						}
 						//打红色
 						focusTargets.Add(StrategyUtils.FindMinHealthTarget(
-							targets_opposite_valid.FindAll((Target t) => t.Role == TAG_ROLE.TANK)));
+							targets_opposite_valid.FindAll((Target t) => t.Role == MY_TAG_ROLE.TANK)));
 						//打佣兵
 						focusTargets.Add(StrategyUtils.FindMinHealthTarget(
-							targets_opposite_valid.FindAll((Target t) => t.Role != TAG_ROLE.NEUTRAL && t.Role != TAG_ROLE.INVALID)));
+							targets_opposite_valid.FindAll((Target t) => t.Role != MY_TAG_ROLE.NEUTRAL && t.Role != MY_TAG_ROLE.INVALID)));
 						Target common_target = StrategyUtils.GetTarget(focusTargets);
 
 						list.Add(new BattleTarget()
@@ -135,10 +135,10 @@ namespace HsMercenaryStrategy
 						}
 						//打绿色
 						focusTargets.Add(StrategyUtils.FindMinHealthTarget(
-							targets_opposite_valid.FindAll((Target t) => t.Role == TAG_ROLE.FIGHTER)));
+							targets_opposite_valid.FindAll((Target t) => t.Role == MY_TAG_ROLE.FIGHTER)));
 						//打佣兵
 						focusTargets.Add(StrategyUtils.FindMinHealthTarget(
-							targets_opposite_valid.FindAll((Target t) => t.Role != TAG_ROLE.NEUTRAL && t.Role != TAG_ROLE.INVALID)));
+							targets_opposite_valid.FindAll((Target t) => t.Role != MY_TAG_ROLE.NEUTRAL && t.Role != MY_TAG_ROLE.INVALID)));
 						Target common_target = StrategyUtils.GetTarget(focusTargets);
 
 						list.Add(new BattleTarget()
@@ -168,10 +168,10 @@ namespace HsMercenaryStrategy
 						}
 						//打红色
 						focusTargets.Add(StrategyUtils.FindMinHealthTarget(
-							targets_opposite_valid.FindAll((Target t) => t.Role == TAG_ROLE.TANK)));
+							targets_opposite_valid.FindAll((Target t) => t.Role == MY_TAG_ROLE.TANK)));
 						//打佣兵
 						focusTargets.Add(StrategyUtils.FindMinHealthTarget(
-							targets_opposite_valid.FindAll((Target t) => t.Role != TAG_ROLE.NEUTRAL && t.Role != TAG_ROLE.INVALID)));
+							targets_opposite_valid.FindAll((Target t) => t.Role != MY_TAG_ROLE.NEUTRAL && t.Role != MY_TAG_ROLE.INVALID)));
 						Target common_target = StrategyUtils.GetTarget(focusTargets);
 						if (null != StrategyUtils.FindMercenaryForName("伊瑟拉", targets_friendly_all)
 							|| null != StrategyUtils.FindMercenaryForName("贝恩·血蹄", targets_friendly_all)
@@ -194,7 +194,6 @@ namespace HsMercenaryStrategy
 					}
 					else if (merc_iter.Name == "伊瑟拉")
 					{
-
 						List<Target> focusTargets = new List<Target>();
 						string[] preKills = new string[]
 						{   "鞭笞者特里高雷",
@@ -211,11 +210,10 @@ namespace HsMercenaryStrategy
 						}
 						//打红色
 						focusTargets.Add(StrategyUtils.FindMinHealthTarget(
-							targets_opposite_valid.FindAll((Target t) => t.Role == TAG_ROLE.CASTER)));
+							targets_opposite_valid.FindAll((Target t) => t.Role == MY_TAG_ROLE.CASTER)));
 						Target common_target = StrategyUtils.GetTarget(focusTargets);
 						list.Add(new BattleTarget()
 						{
-
 							SkillId = StrategyUtils.FindSkillForName("翡翠梦境", merc_iter)?.Id ?? -1,
 							SkillName = "翡翠梦境-1",
 							SubSkillIndex = 1,
@@ -230,7 +228,6 @@ namespace HsMercenaryStrategy
 					}
 					else if (merc_iter.Name == "贝恩·血蹄")
 					{
-
 						//奶佣兵血量最少的
 						Target common_target = StrategyUtils.FindMaxLossHealthTarget(targets_friendly);
 
@@ -247,7 +244,7 @@ namespace HsMercenaryStrategy
 							SkillId = StrategyUtils.FindSkillForName("治疗链", merc_iter)?.Id ?? -1,
 							SkillName = "治疗链"
 						});
-						common_target = StrategyUtils.FindMinHealthTarget(targets_opposite_valid.FindAll((Target t) => t.Role == TAG_ROLE.FIGHTER));
+						common_target = StrategyUtils.FindMinHealthTarget(targets_opposite_valid.FindAll((Target t) => t.Role == MY_TAG_ROLE.FIGHTER));
 						list.Add(new BattleTarget()
 						{
 							TargetId = common_target?.Id ?? -1,
@@ -273,7 +270,6 @@ namespace HsMercenaryStrategy
 							SkillName = "奥术齐射",
 						});
 					}
-
 					else if (merc_iter.Name.IndexOf("盔中寄居蟹") == 0 ||
 						merc_iter.Name.IndexOf("剑鱼") == 0 ||
 						merc_iter.Name.IndexOf("闪光翻车鱼") == 0)
@@ -284,7 +280,7 @@ namespace HsMercenaryStrategy
 							NeedActive = false,
 						});
 					}
-					else if ( merc_iter.Name.IndexOf("根基图腾") == 0)
+					else if (merc_iter.Name.IndexOf("根基图腾") == 0)
 					{
 						if (null != StrategyUtils.FindMercenaryForName("贝恩·血蹄", targets_opposite_all))
 						{
@@ -322,9 +318,7 @@ namespace HsMercenaryStrategy
 								NeedActive = false,
 							});
 						}
-
 					}
-
 				}
 			}
 			catch (Exception ex)
@@ -340,13 +334,9 @@ namespace HsMercenaryStrategy
 			return list;
 		}
 
-
-		public string Name()
+		public override string Name
 		{
-			return PvpArcNatural.StrategyName;
+			get { return "奥术自然队"; }
 		}
-
-
-		public static string StrategyName = "奥术自然队";
 	}
 }

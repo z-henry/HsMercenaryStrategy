@@ -1,16 +1,13 @@
-﻿using System;
+﻿using Mercenary.Strategy;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 
 namespace HsMercenaryStrategy
 {
-
-	public class PvpElderGods : IStrategy
+	public class PvpElderGods : DefaultStrategyPVP
 	{
-
-
-		public static string StrategyName = "古神队";
-		public (int hand_index, int play_index) GetEnterOrder(List<Target> hand_mercenaries, List<Target> play_mercenaries, Dictionary<HsMercenaryStrategy.TAG_ROLE, int> dictOppositeRoleCount,
+		public override (int hand_index, int play_index) GetEnterOrder(List<Target> hand_mercenaries, List<Target> play_mercenaries, Dictionary<MY_TAG_ROLE, int> dictOppositeRoleCount,
 			List<Target> targets_opposite, List<Target> targets_opposite_graveyrad)
 		{
 			int 变装大师 = StrategyUtils.FindMercenaryIndexForName("变装大师", play_mercenaries);
@@ -20,7 +17,8 @@ namespace HsMercenaryStrategy
 				return (0, 变装大师 + 1);
 			return (0, play_mercenaries.Count);
 		}
-		public List<BattleTarget> GetBattleTargets(int turn, List<Target> targets_opposite_all, List<Target> targets_friendly_all, List<Target> targets_opposite_graveyrad)
+
+		public override List<BattleTarget> GetBattleTargets(int turn, List<Target> targets_opposite_all, List<Target> targets_friendly_all, List<Target> targets_opposite_graveyrad)
 		{
 			List<BattleTarget> list = new List<BattleTarget>();
 			var targets_opposite_valid = targets_opposite_all.FindAll((Target t) => t.Enable == true);
@@ -32,7 +30,7 @@ namespace HsMercenaryStrategy
 				{
 					if (merc_iter.Name == "恩佐斯")
 					{
-						if (null != StrategyUtils.FindSpecNameTarget("梦魇毒蛇", targets_opposite_all) || 
+						if (null != StrategyUtils.FindSpecNameTarget("梦魇毒蛇", targets_opposite_all) ||
 							null != StrategyUtils.FindSpecNameTarget("尤朵拉的火炮", targets_opposite_all)) //如果有随从，优先2技能
 						{
 							list.Add(new BattleTarget()
@@ -71,12 +69,12 @@ namespace HsMercenaryStrategy
 					}
 					else if (merc_iter.Name == "尤格-萨隆")
 					{
-						if (StrategyUtils.Relevance_Pirate(targets_opposite_all.Concat(targets_opposite_graveyrad).ToList<Target>())>=2)
+						if (StrategyUtils.Relevance_Pirate(targets_opposite_all.Concat(targets_opposite_graveyrad).ToList<Target>()) >= 2)
 						{
 							List<Target> focusTargets = new List<Target>();
 							focusTargets.Add(StrategyUtils.FindSpecNameTarget("鞭笞者特里高雷", targets_opposite_valid));
 							focusTargets.Add(StrategyUtils.FindSpecNameTarget("艾德温，迪菲亚首脑", targets_opposite_valid));
-							focusTargets.Add(StrategyUtils.FindMinHealthTarget(targets_opposite_valid.FindAll((Target t) => t.Role != TAG_ROLE.NEUTRAL && t.Role != TAG_ROLE.INVALID)));
+							focusTargets.Add(StrategyUtils.FindMinHealthTarget(targets_opposite_valid.FindAll((Target t) => t.Role != MY_TAG_ROLE.NEUTRAL && t.Role != MY_TAG_ROLE.INVALID)));
 							Target common_target = StrategyUtils.GetTarget(focusTargets);
 							list.Add(new BattleTarget()
 							{
@@ -125,12 +123,11 @@ namespace HsMercenaryStrategy
 						{
 							focusTargets.Add(StrategyUtils.FindSpecNameTarget(preKills[i], targets_opposite_valid));
 						}
-						focusTargets.Add(StrategyUtils.FindMinHealthTarget(targets_opposite_valid, TAG_ROLE.FIGHTER));
+						focusTargets.Add(StrategyUtils.FindMinHealthTarget(targets_opposite_valid, MY_TAG_ROLE.FIGHTER));
 						Target common_target = StrategyUtils.GetTarget(focusTargets);
-						if ((null != StrategyUtils.FindMercenaryForName("克苏恩", targets_friendly_all) && null == StrategyUtils.FindMercenaryForName("沃金", targets_friendly_all)) || 
+						if ((null != StrategyUtils.FindMercenaryForName("克苏恩", targets_friendly_all) && null == StrategyUtils.FindMercenaryForName("沃金", targets_friendly_all)) ||
 							turn <= 2)//前两个回合
 						{
-
 							list.Add(new BattleTarget()
 							{
 								SkillId = StrategyUtils.FindSkillForName("无羁之怒", merc_iter)?.Id ?? -1,
@@ -157,8 +154,6 @@ namespace HsMercenaryStrategy
 								SkillName = "亵渎攻击",
 							});
 						}
-
-
 					}
 					else if (merc_iter.Name == "克苏恩")
 					{
@@ -173,8 +168,8 @@ namespace HsMercenaryStrategy
 						{
 							focusTargets.Add(StrategyUtils.FindSpecNameTarget(preKills[i], targets_opposite_valid));
 						}
-						focusTargets.Add(StrategyUtils.FindMinHealthTarget(targets_opposite_valid.FindAll((Target t) => t.Role == TAG_ROLE.CASTER)));//打蓝色
-						focusTargets.Add(StrategyUtils.FindMinHealthTarget(targets_opposite_valid.FindAll((Target t) => t.Role != TAG_ROLE.NEUTRAL && t.Role != TAG_ROLE.INVALID)));//打佣兵
+						focusTargets.Add(StrategyUtils.FindMinHealthTarget(targets_opposite_valid.FindAll((Target t) => t.Role == MY_TAG_ROLE.CASTER)));//打蓝色
+						focusTargets.Add(StrategyUtils.FindMinHealthTarget(targets_opposite_valid.FindAll((Target t) => t.Role != MY_TAG_ROLE.NEUTRAL && t.Role != MY_TAG_ROLE.INVALID)));//打佣兵
 						focusTargets.Add(StrategyUtils.FindMinHealthTarget(targets_opposite_valid));
 						Target common_target = StrategyUtils.GetTarget(focusTargets);
 
@@ -240,8 +235,8 @@ namespace HsMercenaryStrategy
 						{
 							focusTargets.Add(StrategyUtils.FindSpecNameTarget(preKills[i], targets_opposite_valid));
 						}
-						focusTargets.Add(StrategyUtils.FindMinHealthTarget(targets_opposite_valid.FindAll((Target t) => t.Role == TAG_ROLE.CASTER)));//打蓝色
-						focusTargets.Add(StrategyUtils.FindMinHealthTarget(targets_opposite_valid.FindAll((Target t) => t.Role != TAG_ROLE.NEUTRAL && t.Role != TAG_ROLE.INVALID)));//打佣兵
+						focusTargets.Add(StrategyUtils.FindMinHealthTarget(targets_opposite_valid.FindAll((Target t) => t.Role == MY_TAG_ROLE.CASTER)));//打蓝色
+						focusTargets.Add(StrategyUtils.FindMinHealthTarget(targets_opposite_valid.FindAll((Target t) => t.Role != MY_TAG_ROLE.NEUTRAL && t.Role != MY_TAG_ROLE.INVALID)));//打佣兵
 						focusTargets.Add(StrategyUtils.FindMinHealthTarget(targets_opposite_valid));
 						Target common_target = StrategyUtils.GetTarget(focusTargets);
 						list.Add(new BattleTarget()
@@ -261,7 +256,6 @@ namespace HsMercenaryStrategy
 							MercName = merc_iter.Name,
 							NeedActive = false,
 						});
-
 					}
 				}
 			}
@@ -277,10 +271,10 @@ namespace HsMercenaryStrategy
 
 			return list;
 		}
-		public string Name()
-		{
-			return PvpElderGods.StrategyName;
-		}
 
+		public override string Name
+		{
+			get { return "古神队"; }
+		}
 	}
 }
